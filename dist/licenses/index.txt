@@ -1,0 +1,15 @@
+Чистый трек · Сторонние компоненты
+
+@zip.js/zip.js 2.29.0 · BSD-3-Clause · zip.js-zip.js.txt
+wasm-media-encoders 0.7.0 · MIT · wasm-media-encoders.txt
+@swc/helpers 0.5.24 · Apache-2.0 · swc-helpers.txt
+
+ONNX Runtime Web 1.31.0-dev.20260914-8d85527a0 · MIT · ORT-LICENSE.txt, ORT-NOTICES.txt
+https://github.com/microsoft/onnxruntime/tree/8d85527a010e294a26b274749f74294b2a32cec5
+LAME 3.100 · LGPL · LAME-COPYING.txt
+https://lame.sourceforge.io/ · https://github.com/arseneyr/wasm-media-encoders
+Apple Lossless · описание формата и эталонная реализация Apple · ALAC-NOTICE.txt
+Golos Text · SIL OFL 1.1 · /fonts/OFL.txt
+https://github.com/googlefonts/golos-text
+
+Веса хранятся отдельно. Сведения о происхождении и контрольные суммы в MODELS.md в папке проекта.
