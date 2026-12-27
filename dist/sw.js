@@ -1,8 +1,8 @@
 // The build substitutes an immutable, complete list of public files.
 // Model bytes live in a different cache, addressed by verified SHA-256.
 const PREFIX = 'cleantrack-shell-'
-const VERSION = PREFIX + '65a5fe06f8af370b2f99'
-const FILES = new Set(["/assets/alac.worker-LwZi1rp5.js","/assets/demucs.worker-DWoZGYRX.js","/assets/encode.worker-BO45_JWH.js","/assets/index-CM1hXpz4.js","/assets/index-D7ZR7ei3.css","/assets/install.worker-ymvxOYwV.js","/assets/mp3-BxzrsqzD.wasm","/assets/source.worker-Bv_WXEDJ.js","/cleantrack.svg","/fonts/OFL.txt","/fonts/golos-cyrillic.woff2","/fonts/golos-latin.woff2","/index.html","/licenses/ALAC-NOTICE.txt","/licenses/LAME-COPYING.txt","/licenses/ORT-LICENSE.txt","/licenses/ORT-NOTICES.txt","/licenses/index.txt","/licenses/swc-helpers.txt","/licenses/wasm-media-encoders.txt","/licenses/zip.js-zip.js.txt","/runtime/ort-wasm-simd-threaded.mjs","/runtime/ort-wasm-simd-threaded.wasm","/tape.svg"])
+const VERSION = PREFIX + 'ac9f3a0d30bad25a0194'
+const FILES = new Set(["/assets/alac.worker-LwZi1rp5.js","/assets/demucs.worker-BvnCrVLG.js","/assets/encode.worker-BO45_JWH.js","/assets/index-CXm2NIOo.js","/assets/index-rbU87AIj.css","/assets/install.worker-ymvxOYwV.js","/assets/mp3-BxzrsqzD.wasm","/assets/ort.wasm.min-SsNiB_Fu.js","/assets/ort.webgpu.min-DqARBeNR.js","/assets/rolldown-runtime-I1t7kcUN.js","/assets/source.worker-Bv_WXEDJ.js","/cleantrack.svg","/fonts/OFL.txt","/fonts/golos-cyrillic.woff2","/fonts/golos-latin.woff2","/index.html","/licenses/ALAC-NOTICE.txt","/licenses/LAME-COPYING.txt","/licenses/ORT-LICENSE.txt","/licenses/ORT-NOTICES.txt","/licenses/index.txt","/licenses/swc-helpers.txt","/licenses/wasm-media-encoders.txt","/licenses/zip.js-zip.js.txt","/runtime/ort-wasm-simd-threaded.asyncify.mjs","/runtime/ort-wasm-simd-threaded.asyncify.wasm","/runtime/ort-wasm-simd-threaded.mjs","/runtime/ort-wasm-simd-threaded.wasm","/tape.svg"])
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
