@@ -1,0 +1,156 @@
+[
+  {
+    "name": "alac-1.m4a",
+    "sourceRate": 44100,
+    "bits": 16,
+    "channels": 1,
+    "outputRate": 44100,
+    "frames": 264600,
+    "ms": 37,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "alac-44100.m4a",
+    "sourceRate": 44100,
+    "bits": 16,
+    "channels": 2,
+    "outputRate": 44100,
+    "frames": 485100,
+    "ms": 60,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "alac-48000.m4a",
+    "sourceRate": 48000,
+    "bits": 16,
+    "channels": 2,
+    "outputRate": 48000,
+    "frames": 528000,
+    "ms": 54,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "alac-48000.m4a",
+    "sourceRate": 48000,
+    "bits": 16,
+    "channels": 2,
+    "outputRate": 44100,
+    "frames": 485100,
+    "ms": 209,
+    "max": 0.00004540383815765381,
+    "rms": 0.0000017814026976057712
+  },
+  {
+    "name": "coreaudio-alac.m4a",
+    "sourceRate": 44100,
+    "bits": 24,
+    "channels": 2,
+    "outputRate": 44100,
+    "frames": 485100,
+    "ms": 57,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "coreaudio-alac32.m4a",
+    "sourceRate": 44100,
+    "bits": 32,
+    "channels": 2,
+    "outputRate": 44100,
+    "frames": 485100,
+    "ms": 56,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "high-alac.m4a",
+    "sourceRate": 96000,
+    "bits": 24,
+    "channels": 2,
+    "outputRate": 96000,
+    "frames": 576000,
+    "ms": 70,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "high-alac.m4a",
+    "sourceRate": 96000,
+    "bits": 24,
+    "channels": 2,
+    "outputRate": 44100,
+    "frames": 264600,
+    "ms": 204,
+    "max": 0.00027768639847636223,
+    "rms": 0.0000012634450337356797
+  },
+  {
+    "name": "low-alac.m4a",
+    "sourceRate": 32000,
+    "bits": 16,
+    "channels": 1,
+    "outputRate": 32000,
+    "frames": 192000,
+    "ms": 12,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "low-alac.m4a",
+    "sourceRate": 32000,
+    "bits": 16,
+    "channels": 1,
+    "outputRate": 44100,
+    "frames": 264600,
+    "ms": 49,
+    "max": 0.0012183014769107103,
+    "rms": 0.000003812549606935646
+  },
+  {
+    "name": "noise-alac.m4a",
+    "sourceRate": 44100,
+    "bits": 24,
+    "channels": 2,
+    "outputRate": 44100,
+    "frames": 17533,
+    "ms": 1,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "short-alac.m4a",
+    "sourceRate": 44100,
+    "bits": 16,
+    "channels": 2,
+    "outputRate": 44100,
+    "frames": 47,
+    "ms": 0,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "silence-alac.m4a",
+    "sourceRate": 44100,
+    "bits": 16,
+    "channels": 1,
+    "outputRate": 44100,
+    "frames": 44100,
+    "ms": 0,
+    "max": 0,
+    "rms": 0
+  },
+  {
+    "name": "tail-alac.m4a",
+    "sourceRate": 44100,
+    "bits": 16,
+    "channels": 2,
+    "outputRate": 44100,
+    "frames": 8193,
+    "ms": 1,
+    "max": 0,
+    "rms": 0
+  }
+]

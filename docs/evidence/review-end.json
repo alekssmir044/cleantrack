@@ -1,0 +1,17 @@
+{
+  "trackFrames": 7937999,
+  "index": 318,
+  "rawEnd": 7948584,
+  "issue": "Неверные границы слова",
+  "enteredSeconds": 180,
+  "range": [
+    7928298,
+    7937999
+  ],
+  "unchangedAfterUndo": true,
+  "mp3Bytes": 7201436,
+  "identical": true,
+  "workers": [
+    "/assets/encode.worker-CoSecVRK.js"
+  ]
+}

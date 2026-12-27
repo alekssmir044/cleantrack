@@ -1,0 +1,13 @@
+Apple Lossless Audio Codec (ALAC) — reference implementation and format
+Copyright (c) 2011 Apple Inc. All rights reserved.
+https://github.com/macosforge/alac
+
+CleanTrack uses its own TypeScript implementation of the mono/stereo
+bitstream decoder, packet reader and resampler. The format and decoding
+steps were checked against the Apple reference implementation.
+No Apple binary, audio file or executable codec is bundled.
+
+Apple's reference sources are licensed under the Apache License, Version
+2.0. A copy of the license is included in this directory in the production
+build (huggingface-transformers.txt).
+https://www.apache.org/licenses/LICENSE-2.0

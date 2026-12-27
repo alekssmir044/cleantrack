@@ -1,0 +1,79 @@
+{
+  "elapsed": 220658,
+  "requests": [
+    {
+      "site": "huggingface.co",
+      "index": 0
+    },
+    {
+      "site": "us.aws.cdn.hf.co",
+      "index": -1
+    },
+    {
+      "site": "huggingface.co",
+      "index": 1
+    },
+    {
+      "site": "us.aws.cdn.hf.co",
+      "index": -1
+    },
+    {
+      "site": "huggingface.co",
+      "index": 2
+    },
+    {
+      "site": "us.aws.cdn.hf.co",
+      "index": -1
+    },
+    {
+      "site": "huggingface.co",
+      "index": 3
+    },
+    {
+      "site": "huggingface.co",
+      "index": -1
+    },
+    {
+      "site": "huggingface.co",
+      "index": 4
+    },
+    {
+      "site": "huggingface.co",
+      "index": -1
+    },
+    {
+      "site": "huggingface.co",
+      "index": 5
+    },
+    {
+      "site": "huggingface.co",
+      "index": -1
+    },
+    {
+      "site": "huggingface.co",
+      "index": 6
+    },
+    {
+      "site": "huggingface.co",
+      "index": -1
+    },
+    {
+      "site": "huggingface.co",
+      "index": 7
+    },
+    {
+      "site": "huggingface.co",
+      "index": -1
+    }
+  ],
+  "verified": [
+    "htdemucs_ft_vocals_fp16weights.onnx",
+    "onnx/encoder_model.onnx",
+    "onnx/decoder_model_merged_quantized.onnx",
+    "config.json",
+    "preprocessor_config.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "generation_config.json"
+  ]
+}

@@ -1,0 +1,44 @@
+dialog { background: var(--panel); color: var(--text); width: min(510px,calc(100% - 32px)); max-width: none; max-height: 88dvh; padding: 0; border-radius: var(--radius); border: 1px solid var(--stroke); box-shadow: 0 16px 54px rgb(66 61 102 / 24%); overscroll-behavior: contain; scroll-padding-top: 74px }
+dialog::backdrop { background: rgb(50 42 73 / 42%) }
+body:has(dialog[open]) { overflow: hidden }
+.modal-head { position: sticky; top: 0; z-index: 1; background: var(--panel); display: flex; padding: 16px 18px 16px 24px; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); min-height: 66px }
+.modal-body { padding: 22px 24px 26px; font-size: 14px; overflow-wrap: anywhere }
+.modal-body > * + * { margin-top: 16px }
+.modal-body h3 + p { margin-top: 6px }
+.modal-body .fine { color: var(--dim); font-size: 13px }
+.modal-body .setup { grid-template-columns: minmax(0,1fr) auto; background: var(--inset); padding: 14px }
+.modal-body .setup-icon { display: none }
+.modal-body .install-file { font-size: 10px }
+.modal-body .ready-hint { margin-bottom: 0 }
+.modal-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 22px }
+.modal-body summary { color: var(--pine); font-weight: 500; padding-block: 4px }
+.modal-body summary:hover { text-decoration: underline }
+.modal-body details p { margin-block: 9px }
+.model-paths { background: var(--inset); padding: 14px; list-style: none; font: 12px/1.65 var(--mono); border-radius: 8px; overflow-wrap: anywhere }
+.model-table { display: grid; gap: 10px; font-size: 13px }
+.model-table > div { display: flex; gap: 10px; justify-content: space-between }
+.model-table > div:last-child { padding-top: 10px; border-top: 1px solid var(--line) }
+.guide { padding-left: 20px; color: var(--sub) }
+.guide li + li { margin-top: 12px }
+.guide li::marker { color: var(--pine) }
+.guide b { color: var(--text) }
+.keys,.stats { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; color: var(--sub) }
+.keys kbd,.stats dd { color: var(--text); justify-self: end; font-size: 13px; font-weight: 550 }
+.keys kbd { background: var(--lift); border-radius: 4px; padding: 2px 6px; font-family: var(--mono) }
+.stats { gap: 10px; padding-block: 12px; border-block: 1px solid var(--line) }
+.report-rows { list-style: none; display: grid; gap: 8px; font-size: 13px }
+.report-rows li { display: flex; flex-wrap: wrap; gap: 3px 14px; justify-content: space-between }
+.report-rows li span:first-child { color: var(--sub) }
+#dictionary-form label { font-weight: 550 }
+#word-error:not(:empty) { margin-top: 8px }
+.dictionary-form { display: flex; gap: 8px; margin-top: 8px }
+.dictionary-form input { flex: 1 }
+.custom-list { list-style: none }
+.custom-list li { display: flex; gap: 10px; justify-content: space-between; border-bottom: 1px solid var(--line); align-items: center; padding: 4px 0 }
+@media (max-width: 600px) {
+  .modal-head { padding: 12px 12px 12px 18px }
+  .modal-body { padding: 18px }
+  .modal-actions { flex-direction: column }
+  .modal-body .setup { grid-template-columns: 1fr }
+  .dictionary-form .btn { padding-inline: 12px }
+}

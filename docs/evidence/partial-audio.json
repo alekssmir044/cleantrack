@@ -1,0 +1,65 @@
+{
+  "delaySamples": [
+    1105,
+    1105,
+    1105
+  ],
+  "regions": [
+    {
+      "action": "keep",
+      "at": 0.23,
+      "channel": 1,
+      "relativeToVoiceDb": -0.0,
+      "changeRms": 9.817382187449883e-05
+    },
+    {
+      "action": "keep",
+      "at": 0.23,
+      "channel": 2,
+      "relativeToVoiceDb": -0.0,
+      "changeRms": 9.821647889096144e-05
+    },
+    {
+      "action": "cut",
+      "at": 8.7,
+      "channel": 1,
+      "relativeToVoiceDb": -22.734,
+      "changeRms": 0.10038401417959242
+    },
+    {
+      "action": "cut",
+      "at": 8.7,
+      "channel": 2,
+      "relativeToVoiceDb": -23.335,
+      "changeRms": 0.10040090810980574
+    },
+    {
+      "action": "cut",
+      "at": 24.72,
+      "channel": 1,
+      "relativeToVoiceDb": -22.666,
+      "changeRms": 0.10052073713948048
+    },
+    {
+      "action": "cut",
+      "at": 24.72,
+      "channel": 2,
+      "relativeToVoiceDb": -23.152,
+      "changeRms": 0.10056358487830394
+    },
+    {
+      "action": "cut",
+      "at": 33.55,
+      "channel": 1,
+      "relativeToVoiceDb": -22.31,
+      "changeRms": 0.10037756500364634
+    },
+    {
+      "action": "cut",
+      "at": 33.55,
+      "channel": 2,
+      "relativeToVoiceDb": -22.568,
+      "changeRms": 0.10036650732153274
+    }
+  ]
+}

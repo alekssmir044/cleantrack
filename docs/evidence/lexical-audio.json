@@ -1,0 +1,146 @@
+{
+  "delaySamples": [
+    1105,
+    1105,
+    1105,
+    1105
+  ],
+  "coverage": {
+    "expected": 4,
+    "automatic": 3,
+    "proposed": 4,
+    "ambiguous": 3,
+    "extraAutomatic": 0,
+    "extraProposed": 0
+  },
+  "regions": [
+    {
+      "start": 9261,
+      "expected": "cut",
+      "automaticCut": true,
+      "relativeResidualDb": -28.6,
+      "reviewedResidualDb": -28.6,
+      "rmsChange": 0.112855
+    },
+    {
+      "start": 43616,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000127
+    },
+    {
+      "start": 137048,
+      "expected": "pending",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000149
+    },
+    {
+      "start": 180104,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000175
+    },
+    {
+      "start": 262169,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 7.6e-05
+    },
+    {
+      "start": 360136,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000122
+    },
+    {
+      "start": 459480,
+      "expected": "cut",
+      "automaticCut": true,
+      "relativeResidualDb": -31.79,
+      "reviewedResidualDb": -31.79,
+      "rmsChange": 0.136197
+    },
+    {
+      "start": 493835,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000165
+    },
+    {
+      "start": 584533,
+      "expected": "cut",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -30.83,
+      "rmsChange": 5.9e-05
+    },
+    {
+      "start": 621443,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000171
+    },
+    {
+      "start": 706208,
+      "expected": "cut",
+      "automaticCut": true,
+      "relativeResidualDb": -32.66,
+      "reviewedResidualDb": -32.66,
+      "rmsChange": 0.133041
+    },
+    {
+      "start": 748095,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000193
+    },
+    {
+      "start": 854907,
+      "expected": "pending",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000199
+    },
+    {
+      "start": 896529,
+      "expected": "contains-ambiguous",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000182
+    },
+    {
+      "start": 1003060,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 8.6e-05
+    },
+    {
+      "start": 1056019,
+      "expected": "",
+      "automaticCut": false,
+      "relativeResidualDb": -0.0,
+      "reviewedResidualDb": -0.0,
+      "rmsChange": 0.000121
+    }
+  ]
+}

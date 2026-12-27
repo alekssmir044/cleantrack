@@ -1,0 +1,26 @@
+{
+  "name": "cleantrack",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": "^22.18 || >=24" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "build": "npm run typecheck && vite build && node scripts/offline.mjs",
+    "start": "node scripts/serve.mjs",
+    "bundle": "npm run build && node scripts/bundle.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@zip.js/zip.js": "2.29.0",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
+    "wasm-media-encoders": "0.7.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  }
+}

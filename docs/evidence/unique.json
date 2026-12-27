@@ -1,0 +1,3722 @@
+{
+  "elapsed": 2317222,
+  "samples": [
+    {
+      "sec": 0.05,
+      "running": false,
+      "complete": 0,
+      "errors": 0,
+      "index": -1,
+      "heap": 5700845,
+      "bytes": 707076606
+    },
+    {
+      "sec": 21.89,
+      "running": true,
+      "complete": 1,
+      "errors": 0,
+      "index": 1,
+      "heap": 5058463,
+      "bytes": 713524003
+    },
+    {
+      "sec": 32.09,
+      "running": true,
+      "complete": 2,
+      "errors": 0,
+      "index": 2,
+      "heap": 5200259,
+      "bytes": 715045994
+    },
+    {
+      "sec": 43.36,
+      "running": true,
+      "complete": 3,
+      "errors": 0,
+      "index": 3,
+      "heap": 5556140,
+      "bytes": 717705180
+    },
+    {
+      "sec": 55.81,
+      "running": true,
+      "complete": 4,
+      "errors": 0,
+      "index": 4,
+      "heap": 5201407,
+      "bytes": 718150357
+    },
+    {
+      "sec": 75.69,
+      "running": true,
+      "complete": 5,
+      "errors": 0,
+      "index": 5,
+      "heap": 5977200,
+      "bytes": 718604791
+    },
+    {
+      "sec": 124.07,
+      "running": true,
+      "complete": 6,
+      "errors": 0,
+      "index": 6,
+      "heap": 5112456,
+      "bytes": 719086809
+    },
+    {
+      "sec": 175.98,
+      "running": true,
+      "complete": 7,
+      "errors": 0,
+      "index": 7,
+      "heap": 6086355,
+      "bytes": 719534356
+    },
+    {
+      "sec": 218.43,
+      "running": true,
+      "complete": 8,
+      "errors": 0,
+      "index": 8,
+      "heap": 4713491,
+      "bytes": 720009826
+    },
+    {
+      "sec": 246.02,
+      "running": true,
+      "complete": 9,
+      "errors": 0,
+      "index": 9,
+      "heap": 5561478,
+      "bytes": 720533858
+    },
+    {
+      "sec": 266.31,
+      "running": true,
+      "complete": 10,
+      "errors": 0,
+      "index": 10,
+      "heap": 4016811,
+      "bytes": 721033273
+    },
+    {
+      "sec": 344.82,
+      "running": true,
+      "complete": 11,
+      "errors": 0,
+      "index": 11,
+      "heap": 4480316,
+      "bytes": 724188400
+    },
+    {
+      "sec": 380.13,
+      "running": true,
+      "complete": 12,
+      "errors": 0,
+      "index": 12,
+      "heap": 4003291,
+      "bytes": 724668540
+    },
+    {
+      "sec": 401.97,
+      "running": true,
+      "complete": 13,
+      "errors": 0,
+      "index": 13,
+      "heap": 4829319,
+      "bytes": 725016716
+    },
+    {
+      "sec": 426.27,
+      "running": true,
+      "complete": 14,
+      "errors": 0,
+      "index": 14,
+      "heap": 4021719,
+      "bytes": 725394128
+    },
+    {
+      "sec": 443.36,
+      "running": true,
+      "complete": 15,
+      "errors": 0,
+      "index": 15,
+      "heap": 4862823,
+      "bytes": 725800528
+    },
+    {
+      "sec": 458.51,
+      "running": true,
+      "complete": 16,
+      "errors": 0,
+      "index": 16,
+      "heap": 4032959,
+      "bytes": 726207950
+    },
+    {
+      "sec": 472.57,
+      "running": true,
+      "complete": 17,
+      "errors": 0,
+      "index": 17,
+      "heap": 4838655,
+      "bytes": 726647226
+    },
+    {
+      "sec": 486.73,
+      "running": true,
+      "complete": 18,
+      "errors": 0,
+      "index": 18,
+      "heap": 4378779,
+      "bytes": 727092952
+    },
+    {
+      "sec": 504.69,
+      "running": true,
+      "complete": 19,
+      "errors": 0,
+      "index": 19,
+      "heap": 4784716,
+      "bytes": 727549230
+    },
+    {
+      "sec": 521.43,
+      "running": true,
+      "complete": 20,
+      "errors": 0,
+      "index": 20,
+      "heap": 4045091,
+      "bytes": 728038761
+    },
+    {
+      "sec": 554.85,
+      "running": true,
+      "complete": 21,
+      "errors": 0,
+      "index": 21,
+      "heap": 4511303,
+      "bytes": 731183871
+    },
+    {
+      "sec": 576.59,
+      "running": true,
+      "complete": 22,
+      "errors": 0,
+      "index": 22,
+      "heap": 5354219,
+      "bytes": 731742410
+    },
+    {
+      "sec": 602.88,
+      "running": true,
+      "complete": 23,
+      "errors": 0,
+      "index": 23,
+      "heap": 4992750,
+      "bytes": 732078054
+    },
+    {
+      "sec": 618.98,
+      "running": true,
+      "complete": 24,
+      "errors": 0,
+      "index": 24,
+      "heap": 4053255,
+      "bytes": 732428291
+    },
+    {
+      "sec": 637.26,
+      "running": true,
+      "complete": 25,
+      "errors": 0,
+      "index": 25,
+      "heap": 5368296,
+      "bytes": 732807865
+    },
+    {
+      "sec": 657.21,
+      "running": true,
+      "complete": 26,
+      "errors": 0,
+      "index": 26,
+      "heap": 4525091,
+      "bytes": 733196187
+    },
+    {
+      "sec": 683.36,
+      "running": true,
+      "complete": 27,
+      "errors": 0,
+      "index": 27,
+      "heap": 4970568,
+      "bytes": 733605796
+    },
+    {
+      "sec": 705.68,
+      "running": true,
+      "complete": 28,
+      "errors": 0,
+      "index": 28,
+      "heap": 4053359,
+      "bytes": 734022590
+    },
+    {
+      "sec": 729.45,
+      "running": true,
+      "complete": 29,
+      "errors": 0,
+      "index": 29,
+      "heap": 4993228,
+      "bytes": 734463336
+    },
+    {
+      "sec": 752.96,
+      "running": true,
+      "complete": 30,
+      "errors": 0,
+      "index": 30,
+      "heap": 4075287,
+      "bytes": 734933005
+    },
+    {
+      "sec": 803.49,
+      "running": true,
+      "complete": 31,
+      "errors": 0,
+      "index": 31,
+      "heap": 5012786,
+      "bytes": 738046471
+    },
+    {
+      "sec": 829.04,
+      "running": true,
+      "complete": 32,
+      "errors": 0,
+      "index": 32,
+      "heap": 4078727,
+      "bytes": 738615811
+    },
+    {
+      "sec": 854.86,
+      "running": true,
+      "complete": 33,
+      "errors": 0,
+      "index": 33,
+      "heap": 5018365,
+      "bytes": 739143049
+    },
+    {
+      "sec": 889.29,
+      "running": true,
+      "complete": 34,
+      "errors": 0,
+      "index": 34,
+      "heap": 4098259,
+      "bytes": 739471794
+    },
+    {
+      "sec": 911.93,
+      "running": true,
+      "complete": 35,
+      "errors": 0,
+      "index": 35,
+      "heap": 5068669,
+      "bytes": 739818720
+    },
+    {
+      "sec": 941.51,
+      "running": true,
+      "complete": 36,
+      "errors": 0,
+      "index": 36,
+      "heap": 4067591,
+      "bytes": 740202960
+    },
+    {
+      "sec": 971.41,
+      "running": true,
+      "complete": 37,
+      "errors": 0,
+      "index": 37,
+      "heap": 5514742,
+      "bytes": 740576546
+    },
+    {
+      "sec": 993.1,
+      "running": true,
+      "complete": 38,
+      "errors": 0,
+      "index": 38,
+      "heap": 4084403,
+      "bytes": 741006915
+    },
+    {
+      "sec": 1014.48,
+      "running": true,
+      "complete": 39,
+      "errors": 0,
+      "index": 39,
+      "heap": 5045567,
+      "bytes": 741429158
+    },
+    {
+      "sec": 1034.75,
+      "running": true,
+      "complete": 40,
+      "errors": 0,
+      "index": 40,
+      "heap": 4060543,
+      "bytes": 741879340
+    },
+    {
+      "sec": 1073.56,
+      "running": true,
+      "complete": 41,
+      "errors": 0,
+      "index": 41,
+      "heap": 5296965,
+      "bytes": 743577850
+    },
+    {
+      "sec": 1091.67,
+      "running": true,
+      "complete": 42,
+      "errors": 0,
+      "index": 42,
+      "heap": 4107255,
+      "bytes": 744099317
+    },
+    {
+      "sec": 1112.26,
+      "running": true,
+      "complete": 43,
+      "errors": 0,
+      "index": 43,
+      "heap": 5085258,
+      "bytes": 744616098
+    },
+    {
+      "sec": 1137.86,
+      "running": true,
+      "complete": 44,
+      "errors": 0,
+      "index": 44,
+      "heap": 4089003,
+      "bytes": 745137484
+    },
+    {
+      "sec": 1155.04,
+      "running": true,
+      "complete": 45,
+      "errors": 0,
+      "index": 45,
+      "heap": 5060153,
+      "bytes": 745468251
+    },
+    {
+      "sec": 1176.53,
+      "running": true,
+      "complete": 46,
+      "errors": 0,
+      "index": 46,
+      "heap": 4090627,
+      "bytes": 745810502
+    },
+    {
+      "sec": 1215.83,
+      "running": true,
+      "complete": 47,
+      "errors": 0,
+      "index": 47,
+      "heap": 5206266,
+      "bytes": 746174955
+    },
+    {
+      "sec": 1253.38,
+      "running": true,
+      "complete": 48,
+      "errors": 0,
+      "index": 48,
+      "heap": 4094559,
+      "bytes": 746560664
+    },
+    {
+      "sec": 1278.51,
+      "running": true,
+      "complete": 49,
+      "errors": 0,
+      "index": 49,
+      "heap": 5133916,
+      "bytes": 746958547
+    },
+    {
+      "sec": 1300.06,
+      "running": true,
+      "complete": 50,
+      "errors": 0,
+      "index": 50,
+      "heap": 4113563,
+      "bytes": 747391038
+    },
+    {
+      "sec": 1328.33,
+      "running": true,
+      "complete": 51,
+      "errors": 0,
+      "index": 51,
+      "heap": 5506952,
+      "bytes": 749124688
+    },
+    {
+      "sec": 1343.4,
+      "running": true,
+      "complete": 52,
+      "errors": 0,
+      "index": 52,
+      "heap": 6498520,
+      "bytes": 749578652
+    },
+    {
+      "sec": 1360.47,
+      "running": true,
+      "complete": 53,
+      "errors": 0,
+      "index": 53,
+      "heap": 4123251,
+      "bytes": 750060001
+    },
+    {
+      "sec": 1383.64,
+      "running": true,
+      "complete": 54,
+      "errors": 0,
+      "index": 54,
+      "heap": 5192005,
+      "bytes": 750564706
+    },
+    {
+      "sec": 1419.72,
+      "running": true,
+      "complete": 55,
+      "errors": 0,
+      "index": 55,
+      "heap": 4159019,
+      "bytes": 751081996
+    },
+    {
+      "sec": 1450.3,
+      "running": true,
+      "complete": 56,
+      "errors": 0,
+      "index": 56,
+      "heap": 5554830,
+      "bytes": 751415854
+    },
+    {
+      "sec": 1476.54,
+      "running": true,
+      "complete": 57,
+      "errors": 0,
+      "index": 57,
+      "heap": 4151127,
+      "bytes": 751766455
+    },
+    {
+      "sec": 1506.58,
+      "running": true,
+      "complete": 58,
+      "errors": 0,
+      "index": 58,
+      "heap": 5279418,
+      "bytes": 752129833
+    },
+    {
+      "sec": 1532.03,
+      "running": true,
+      "complete": 59,
+      "errors": 0,
+      "index": 59,
+      "heap": 4162871,
+      "bytes": 752516079
+    },
+    {
+      "sec": 1567.37,
+      "running": true,
+      "complete": 60,
+      "errors": 0,
+      "index": 60,
+      "heap": 5324647,
+      "bytes": 752922956
+    },
+    {
+      "sec": 1638.65,
+      "running": true,
+      "complete": 61,
+      "errors": 0,
+      "index": 61,
+      "heap": 4145526,
+      "bytes": 770579563
+    },
+    {
+      "sec": 1659.62,
+      "running": true,
+      "complete": 62,
+      "errors": 0,
+      "index": 62,
+      "heap": 5279445,
+      "bytes": 771023297
+    },
+    {
+      "sec": 1681.23,
+      "running": true,
+      "complete": 63,
+      "errors": 0,
+      "index": 63,
+      "heap": 4125182,
+      "bytes": 771479894
+    },
+    {
+      "sec": 1697.29,
+      "running": true,
+      "complete": 64,
+      "errors": 0,
+      "index": 64,
+      "heap": 5215017,
+      "bytes": 771974882
+    },
+    {
+      "sec": 1714.42,
+      "running": true,
+      "complete": 65,
+      "errors": 0,
+      "index": 65,
+      "heap": 4113298,
+      "bytes": 772481548
+    },
+    {
+      "sec": 1731.88,
+      "running": true,
+      "complete": 66,
+      "errors": 0,
+      "index": 66,
+      "heap": 5314347,
+      "bytes": 773015077
+    },
+    {
+      "sec": 1746.94,
+      "running": true,
+      "complete": 67,
+      "errors": 0,
+      "index": 67,
+      "heap": 6401135,
+      "bytes": 773344128
+    },
+    {
+      "sec": 1763.06,
+      "running": true,
+      "complete": 68,
+      "errors": 0,
+      "index": 68,
+      "heap": 4114298,
+      "bytes": 773693229
+    },
+    {
+      "sec": 1778.14,
+      "running": true,
+      "complete": 69,
+      "errors": 0,
+      "index": 69,
+      "heap": 5226757,
+      "bytes": 774066820
+    },
+    {
+      "sec": 1792.33,
+      "running": true,
+      "complete": 70,
+      "errors": 0,
+      "index": 70,
+      "heap": 5172592,
+      "bytes": 774443020
+    },
+    {
+      "sec": 1816.48,
+      "running": true,
+      "complete": 71,
+      "errors": 0,
+      "index": 71,
+      "heap": 5697397,
+      "bytes": 776171873
+    },
+    {
+      "sec": 1830.52,
+      "running": true,
+      "complete": 72,
+      "errors": 0,
+      "index": 72,
+      "heap": 4117935,
+      "bytes": 776597980
+    },
+    {
+      "sec": 1843.56,
+      "running": true,
+      "complete": 73,
+      "errors": 0,
+      "index": 73,
+      "heap": 5265772,
+      "bytes": 777042033
+    },
+    {
+      "sec": 1857.6,
+      "running": true,
+      "complete": 74,
+      "errors": 0,
+      "index": 74,
+      "heap": 4119083,
+      "bytes": 777505874
+    },
+    {
+      "sec": 1872.68,
+      "running": true,
+      "complete": 75,
+      "errors": 0,
+      "index": 75,
+      "heap": 5282132,
+      "bytes": 777993053
+    },
+    {
+      "sec": 1885.81,
+      "running": true,
+      "complete": 76,
+      "errors": 0,
+      "index": 76,
+      "heap": 4123811,
+      "bytes": 778495245
+    },
+    {
+      "sec": 1901.04,
+      "running": true,
+      "complete": 77,
+      "errors": 0,
+      "index": 77,
+      "heap": 5282419,
+      "bytes": 779015048
+    },
+    {
+      "sec": 1915.09,
+      "running": true,
+      "complete": 78,
+      "errors": 0,
+      "index": 78,
+      "heap": 4114759,
+      "bytes": 779344575
+    },
+    {
+      "sec": 1931.21,
+      "running": true,
+      "complete": 79,
+      "errors": 0,
+      "index": 79,
+      "heap": 5323273,
+      "bytes": 779691256
+    },
+    {
+      "sec": 1946.27,
+      "running": true,
+      "complete": 80,
+      "errors": 0,
+      "index": 80,
+      "heap": 4122003,
+      "bytes": 780061509
+    },
+    {
+      "sec": 1972.54,
+      "running": true,
+      "complete": 81,
+      "errors": 0,
+      "index": 81,
+      "heap": 5821863,
+      "bytes": 781861509
+    },
+    {
+      "sec": 1988.64,
+      "running": true,
+      "complete": 82,
+      "errors": 0,
+      "index": 82,
+      "heap": 7024308,
+      "bytes": 782265561
+    },
+    {
+      "sec": 2004.78,
+      "running": true,
+      "complete": 83,
+      "errors": 0,
+      "index": 83,
+      "heap": 5267751,
+      "bytes": 782691083
+    },
+    {
+      "sec": 2022.88,
+      "running": true,
+      "complete": 84,
+      "errors": 0,
+      "index": 84,
+      "heap": 4105295,
+      "bytes": 783133441
+    },
+    {
+      "sec": 2039.98,
+      "running": true,
+      "complete": 85,
+      "errors": 0,
+      "index": 85,
+      "heap": 5358048,
+      "bytes": 783582035
+    },
+    {
+      "sec": 2057.18,
+      "running": true,
+      "complete": 86,
+      "errors": 0,
+      "index": 86,
+      "heap": 4108015,
+      "bytes": 784066874
+    },
+    {
+      "sec": 2073.26,
+      "running": true,
+      "complete": 87,
+      "errors": 0,
+      "index": 87,
+      "heap": 5351618,
+      "bytes": 784568627
+    },
+    {
+      "sec": 2089.34,
+      "running": true,
+      "complete": 88,
+      "errors": 0,
+      "index": 88,
+      "heap": 4117911,
+      "bytes": 785088065
+    },
+    {
+      "sec": 2105.41,
+      "running": true,
+      "complete": 89,
+      "errors": 0,
+      "index": 89,
+      "heap": 5359462,
+      "bytes": 785413429
+    },
+    {
+      "sec": 2121.47,
+      "running": true,
+      "complete": 90,
+      "errors": 0,
+      "index": 90,
+      "heap": 4135183,
+      "bytes": 785761926
+    },
+    {
+      "sec": 2146.63,
+      "running": true,
+      "complete": 91,
+      "errors": 0,
+      "index": 91,
+      "heap": 5482035,
+      "bytes": 787521196
+    },
+    {
+      "sec": 2162.7,
+      "running": true,
+      "complete": 92,
+      "errors": 0,
+      "index": 92,
+      "heap": 4135891,
+      "bytes": 787911691
+    },
+    {
+      "sec": 2177.76,
+      "running": true,
+      "complete": 93,
+      "errors": 0,
+      "index": 93,
+      "heap": 5386624,
+      "bytes": 788317520
+    },
+    {
+      "sec": 2198.12,
+      "running": true,
+      "complete": 94,
+      "errors": 0,
+      "index": 94,
+      "heap": 4139887,
+      "bytes": 788750012
+    },
+    {
+      "sec": 2214.18,
+      "running": true,
+      "complete": 95,
+      "errors": 0,
+      "index": 95,
+      "heap": 5430388,
+      "bytes": 789189448
+    },
+    {
+      "sec": 2231.53,
+      "running": true,
+      "complete": 96,
+      "errors": 0,
+      "index": 96,
+      "heap": 4141019,
+      "bytes": 789654428
+    },
+    {
+      "sec": 2246.58,
+      "running": true,
+      "complete": 97,
+      "errors": 0,
+      "index": 97,
+      "heap": 5449978,
+      "bytes": 790125005
+    },
+    {
+      "sec": 2261.64,
+      "running": true,
+      "complete": 98,
+      "errors": 0,
+      "index": 98,
+      "heap": 4115083,
+      "bytes": 790626629
+    },
+    {
+      "sec": 2276.03,
+      "running": true,
+      "complete": 99,
+      "errors": 0,
+      "index": 99,
+      "heap": 5504081,
+      "bytes": 791142440
+    },
+    {
+      "sec": 2300.12,
+      "running": false,
+      "complete": 100,
+      "errors": 0,
+      "index": -1,
+      "heap": 4132538,
+      "bytes": 792875800
+    }
+  ],
+  "stages": [
+    {
+      "index": 1,
+      "speech": true,
+      "format": "flac",
+      "phase": "done",
+      "timings": {
+        "copy": 53,
+        "decode": 19,
+        "demucsInit": 6256,
+        "demucs": 6018,
+        "asrInit": 2635,
+        "asr": 5286,
+        "filter": 0,
+        "encode": 109
+      },
+      "frames": 264600,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 241371,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [],
+      "applied": 1,
+      "error": ""
+    },
+    {
+      "index": 2,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 12,
+        "decode": 158,
+        "demucsInit": 5513,
+        "demucs": 5030,
+        "filter": 0,
+        "encode": 41
+      },
+      "frames": 51376,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 3,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 13,
+        "decode": 46,
+        "demucsInit": 5500,
+        "demucs": 4995,
+        "filter": 0,
+        "encode": 38
+      },
+      "frames": 54243,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 51200,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 4,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 27,
+        "demucsInit": 5700,
+        "demucs": 6857,
+        "filter": 0,
+        "encode": 47
+      },
+      "frames": 57110,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 53289,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 5,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 119,
+        "demucsInit": 6273,
+        "demucs": 13481,
+        "filter": 0,
+        "encode": 37
+      },
+      "frames": 59976,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 56424,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 6,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 48,
+        "demucsInit": 8624,
+        "demucs": 38454,
+        "filter": 1,
+        "encode": 40
+      },
+      "frames": 62842,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 58514,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 7,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 335,
+        "demucsInit": 23708,
+        "demucs": 27794,
+        "filter": 2,
+        "encode": 31
+      },
+      "frames": 65709,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 61649,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 8,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 20,
+        "decode": 231,
+        "demucsInit": 8235,
+        "demucs": 32357,
+        "filter": 2,
+        "encode": 78
+      },
+      "frames": 68576,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 63738,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 9,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 14,
+        "decode": 202,
+        "demucsInit": 12731,
+        "demucs": 15405,
+        "filter": 0,
+        "encode": 62
+      },
+      "frames": 71442,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 66873,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 10,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 46,
+        "demucsInit": 6790,
+        "demucs": 13010,
+        "filter": 0,
+        "encode": 33
+      },
+      "frames": 74309,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 68963,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 11,
+      "speech": true,
+      "format": "m4a",
+      "phase": "done",
+      "timings": {
+        "copy": 17,
+        "decode": 64,
+        "demucsInit": 9558,
+        "demucs": 39916,
+        "asrInit": 5773,
+        "asr": 22102,
+        "filter": 1,
+        "encode": 208
+      },
+      "frames": 485100,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 441991,
+        "limited": 0
+      },
+      "vocalBlocks": 2,
+      "issues": [],
+      "applied": 2,
+      "error": ""
+    },
+    {
+      "index": 12,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 18,
+        "decode": 262,
+        "demucsInit": 12884,
+        "demucs": 21397,
+        "filter": 0,
+        "encode": 50
+      },
+      "frames": 48510,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 45975,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 13,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 14,
+        "decode": 133,
+        "demucsInit": 8989,
+        "demucs": 12071,
+        "filter": 0,
+        "encode": 30
+      },
+      "frames": 51376,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 14,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 53,
+        "demucsInit": 9047,
+        "demucs": 15161,
+        "filter": 0,
+        "encode": 42
+      },
+      "frames": 54243,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 51200,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 15,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 84,
+        "demucsInit": 7079,
+        "demucs": 9741,
+        "filter": 0,
+        "encode": 42
+      },
+      "frames": 57109,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 53289,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 16,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 34,
+        "demucsInit": 6028,
+        "demucs": 9084,
+        "filter": 0,
+        "encode": 43
+      },
+      "frames": 59976,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 56424,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 17,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 61,
+        "demucsInit": 6093,
+        "demucs": 8201,
+        "filter": 0,
+        "encode": 44
+      },
+      "frames": 62843,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 58514,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 18,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 40,
+        "demucsInit": 5517,
+        "demucs": 7960,
+        "filter": 0,
+        "encode": 47
+      },
+      "frames": 65709,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 61649,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 19,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 9,
+        "demucsInit": 8313,
+        "demucs": 9631,
+        "filter": 0,
+        "encode": 34
+      },
+      "frames": 68576,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 63738,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 20,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 19,
+        "decode": 102,
+        "demucsInit": 6449,
+        "demucs": 9761,
+        "filter": 0,
+        "encode": 89
+      },
+      "frames": 71442,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 66873,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 21,
+      "speech": true,
+      "format": "m4a",
+      "phase": "done",
+      "timings": {
+        "copy": 36,
+        "decode": 118,
+        "demucsInit": 5672,
+        "demucs": 16296,
+        "asrInit": 2369,
+        "asr": 9131,
+        "filter": 0,
+        "encode": 282
+      },
+      "frames": 485100,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 441991,
+        "limited": 0
+      },
+      "vocalBlocks": 2,
+      "issues": [],
+      "applied": 2,
+      "error": ""
+    },
+    {
+      "index": 22,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 12,
+        "decode": 71,
+        "demucsInit": 9449,
+        "demucs": 12204,
+        "filter": 0,
+        "encode": 37
+      },
+      "frames": 77175,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 71053,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 23,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 13,
+        "decode": 102,
+        "demucsInit": 11133,
+        "demucs": 14248,
+        "filter": 0,
+        "encode": 39
+      },
+      "frames": 48510,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 45975,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 24,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 22,
+        "decode": 100,
+        "demucsInit": 6478,
+        "demucs": 9541,
+        "filter": 0,
+        "encode": 74
+      },
+      "frames": 51377,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 25,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 82,
+        "demucsInit": 7238,
+        "demucs": 11067,
+        "filter": 0,
+        "encode": 32
+      },
+      "frames": 54242,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 51200,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 26,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 83,
+        "demucsInit": 6487,
+        "demucs": 12051,
+        "filter": 0,
+        "encode": 42
+      },
+      "frames": 57110,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 53289,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 27,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 957,
+        "demucsInit": 8637,
+        "demucs": 16600,
+        "filter": 0,
+        "encode": 45
+      },
+      "frames": 59975,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 56424,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 28,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 79,
+        "demucsInit": 7411,
+        "demucs": 14020,
+        "filter": 0,
+        "encode": 46
+      },
+      "frames": 62843,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 58514,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 29,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 113,
+        "demucsInit": 9932,
+        "demucs": 14025,
+        "filter": 0,
+        "encode": 46
+      },
+      "frames": 65709,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 61649,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 30,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 52,
+        "demucsInit": 8657,
+        "demucs": 14563,
+        "filter": 0,
+        "encode": 46
+      },
+      "frames": 68576,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 63738,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 31,
+      "speech": true,
+      "format": "m4a",
+      "phase": "done",
+      "timings": {
+        "copy": 16,
+        "decode": 82,
+        "demucsInit": 7556,
+        "demucs": 21545,
+        "asrInit": 2558,
+        "asr": 18412,
+        "filter": 0,
+        "encode": 205
+      },
+      "frames": 485100,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 441991,
+        "limited": 0
+      },
+      "vocalBlocks": 2,
+      "issues": [],
+      "applied": 2,
+      "error": ""
+    },
+    {
+      "index": 32,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 316,
+        "demucsInit": 8109,
+        "demucs": 16484,
+        "filter": 0,
+        "encode": 65
+      },
+      "frames": 74309,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 68963,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 33,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 71,
+        "demucsInit": 9627,
+        "demucs": 16357,
+        "filter": 0,
+        "encode": 45
+      },
+      "frames": 77175,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 71053,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 34,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 52,
+        "demucsInit": 14165,
+        "demucs": 19475,
+        "filter": 0,
+        "encode": 33
+      },
+      "frames": 48509,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 45975,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 35,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 113,
+        "demucsInit": 9427,
+        "demucs": 12772,
+        "filter": 0,
+        "encode": 39
+      },
+      "frames": 51377,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 36,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 71,
+        "demucsInit": 10057,
+        "demucs": 19563,
+        "filter": 0,
+        "encode": 79
+      },
+      "frames": 54243,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 51200,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 37,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 39,
+        "demucsInit": 9005,
+        "demucs": 21186,
+        "filter": 0,
+        "encode": 32
+      },
+      "frames": 57110,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 53289,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 38,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 78,
+        "demucsInit": 7123,
+        "demucs": 13459,
+        "filter": 0,
+        "encode": 46
+      },
+      "frames": 59975,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 56424,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 39,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 59,
+        "demucsInit": 8096,
+        "demucs": 12991,
+        "filter": 0,
+        "encode": 42
+      },
+      "frames": 62843,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 58514,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 40,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 20,
+        "decode": 58,
+        "demucsInit": 6678,
+        "demucs": 13894,
+        "filter": 0,
+        "encode": 63
+      },
+      "frames": 65709,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 61649,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 41,
+      "speech": true,
+      "format": "m4a",
+      "phase": "done",
+      "timings": {
+        "copy": 36,
+        "decode": 476,
+        "demucsInit": 8690,
+        "demucs": 11289,
+        "asrInit": 4712,
+        "asr": 13646,
+        "filter": 0,
+        "encode": 364
+      },
+      "frames": 264600,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 241371,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [],
+      "applied": 1,
+      "error": ""
+    },
+    {
+      "index": 42,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 13,
+        "decode": 119,
+        "demucsInit": 6336,
+        "demucs": 10750,
+        "filter": 0,
+        "encode": 44
+      },
+      "frames": 71442,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 66873,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 43,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 20,
+        "decode": 53,
+        "demucsInit": 8023,
+        "demucs": 12361,
+        "filter": 0,
+        "encode": 36
+      },
+      "frames": 74308,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 68963,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 44,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 20,
+        "decode": 102,
+        "demucsInit": 6756,
+        "demucs": 18207,
+        "filter": 0,
+        "encode": 63
+      },
+      "frames": 77175,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 71053,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 45,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 24,
+        "decode": 56,
+        "demucsInit": 6545,
+        "demucs": 10589,
+        "filter": 0,
+        "encode": 41
+      },
+      "frames": 48509,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 45975,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 46,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 10,
+        "demucsInit": 8592,
+        "demucs": 12595,
+        "filter": 0,
+        "encode": 32
+      },
+      "frames": 51377,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 47,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 21,
+        "decode": 80,
+        "demucsInit": 12051,
+        "demucs": 26956,
+        "filter": 0,
+        "encode": 43
+      },
+      "frames": 54242,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 51200,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 48,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 18,
+        "decode": 198,
+        "demucsInit": 13624,
+        "demucs": 23060,
+        "filter": 0,
+        "encode": 56
+      },
+      "frames": 57110,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 53289,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 49,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 27,
+        "decode": 104,
+        "demucsInit": 8744,
+        "demucs": 16162,
+        "filter": 0,
+        "encode": 33
+      },
+      "frames": 59976,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 56424,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 50,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 19,
+        "decode": 99,
+        "demucsInit": 7937,
+        "demucs": 13699,
+        "filter": 0,
+        "encode": 45
+      },
+      "frames": 62842,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 58514,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 51,
+      "speech": true,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 21,
+        "decode": 83,
+        "demucsInit": 7256,
+        "demucs": 9178,
+        "asrInit": 2753,
+        "asr": 8056,
+        "filter": 0,
+        "encode": 129
+      },
+      "frames": 269010,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 245551,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [],
+      "applied": 1,
+      "error": ""
+    },
+    {
+      "index": 52,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 156,
+        "demucsInit": 6135,
+        "demucs": 9218,
+        "filter": 0,
+        "encode": 59
+      },
+      "frames": 68576,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 63738,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 53,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 18,
+        "decode": 32,
+        "demucsInit": 6447,
+        "demucs": 9774,
+        "filter": 0,
+        "encode": 44
+      },
+      "frames": 71442,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 66873,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 54,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 14,
+        "demucsInit": 8065,
+        "demucs": 15207,
+        "filter": 0,
+        "encode": 48
+      },
+      "frames": 74308,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 68963,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 55,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 82,
+        "demucsInit": 14346,
+        "demucs": 21070,
+        "filter": 0,
+        "encode": 35
+      },
+      "frames": 77175,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 71053,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 56,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 18,
+        "decode": 142,
+        "demucsInit": 9735,
+        "demucs": 20005,
+        "filter": 0,
+        "encode": 76
+      },
+      "frames": 48510,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 45975,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 57,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 14,
+        "decode": 101,
+        "demucsInit": 9956,
+        "demucs": 16161,
+        "filter": 0,
+        "encode": 41
+      },
+      "frames": 51376,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 58,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 86,
+        "demucsInit": 9876,
+        "demucs": 18787,
+        "filter": 0,
+        "encode": 33
+      },
+      "frames": 54243,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 51200,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 59,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 113,
+        "demucsInit": 10808,
+        "demucs": 14198,
+        "filter": 0,
+        "encode": 42
+      },
+      "frames": 57109,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 53289,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 60,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 19,
+        "decode": 100,
+        "demucsInit": 14456,
+        "demucs": 19586,
+        "filter": 1,
+        "encode": 61
+      },
+      "frames": 59976,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 56424,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 61,
+      "speech": true,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 443,
+        "demucsInit": 13952,
+        "demucs": 25321,
+        "asrInit": 6231,
+        "asr": 23967,
+        "filter": 0,
+        "encode": 89
+      },
+      "frames": 269892,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 246596,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [],
+      "applied": 1,
+      "error": ""
+    },
+    {
+      "index": 62,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 13,
+        "decode": 174,
+        "demucsInit": 7774,
+        "demucs": 12932,
+        "filter": 0,
+        "encode": 50
+      },
+      "frames": 65709,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 61649,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 63,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 70,
+        "demucsInit": 7204,
+        "demucs": 13241,
+        "filter": 0,
+        "encode": 49
+      },
+      "frames": 68575,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 63738,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 64,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 18,
+        "decode": 224,
+        "demucsInit": 6562,
+        "demucs": 9809,
+        "filter": 0,
+        "encode": 49
+      },
+      "frames": 71442,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 66873,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 65,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 19,
+        "decode": 40,
+        "demucsInit": 7096,
+        "demucs": 9832,
+        "filter": 0,
+        "encode": 48
+      },
+      "frames": 74309,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 68963,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 66,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 21,
+        "decode": 48,
+        "demucsInit": 6449,
+        "demucs": 10337,
+        "filter": 0,
+        "encode": 52
+      },
+      "frames": 77175,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 71053,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 67,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 12,
+        "decode": 28,
+        "demucsInit": 6036,
+        "demucs": 9071,
+        "filter": 0,
+        "encode": 32
+      },
+      "frames": 48510,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 45975,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 68,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 21,
+        "decode": 65,
+        "demucsInit": 6178,
+        "demucs": 9367,
+        "filter": 0,
+        "encode": 78
+      },
+      "frames": 51377,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 69,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 19,
+        "decode": 75,
+        "demucsInit": 6291,
+        "demucs": 8412,
+        "filter": 0,
+        "encode": 42
+      },
+      "frames": 54243,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 51200,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 70,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 28,
+        "demucsInit": 6276,
+        "demucs": 8396,
+        "filter": 0,
+        "encode": 32
+      },
+      "frames": 57109,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 53289,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 71,
+      "speech": true,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 19,
+        "decode": 84,
+        "demucsInit": 5681,
+        "demucs": 8146,
+        "asrInit": 2314,
+        "asr": 6861,
+        "filter": 0,
+        "encode": 132
+      },
+      "frames": 270774,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 247640,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [],
+      "applied": 1,
+      "error": ""
+    },
+    {
+      "index": 72,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 21,
+        "decode": 152,
+        "demucsInit": 5973,
+        "demucs": 7941,
+        "filter": 0,
+        "encode": 81
+      },
+      "frames": 62843,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 58514,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 73,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 19,
+        "decode": 42,
+        "demucsInit": 5436,
+        "demucs": 8033,
+        "filter": 0,
+        "encode": 34
+      },
+      "frames": 65709,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 61649,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 74,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 13,
+        "decode": 25,
+        "demucsInit": 5546,
+        "demucs": 8276,
+        "filter": 0,
+        "encode": 47
+      },
+      "frames": 68576,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 63738,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 75,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 33,
+        "demucsInit": 5894,
+        "demucs": 8151,
+        "filter": 0,
+        "encode": 47
+      },
+      "frames": 71442,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 66873,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 76,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 13,
+        "decode": 65,
+        "demucsInit": 5708,
+        "demucs": 8032,
+        "filter": 0,
+        "encode": 49
+      },
+      "frames": 74309,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 68963,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 77,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 14,
+        "decode": 32,
+        "demucsInit": 6163,
+        "demucs": 8422,
+        "filter": 0,
+        "encode": 52
+      },
+      "frames": 77175,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 71053,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 78,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 14,
+        "decode": 10,
+        "demucsInit": 5961,
+        "demucs": 8187,
+        "filter": 0,
+        "encode": 45
+      },
+      "frames": 48510,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 45975,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 79,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 41,
+        "demucsInit": 6005,
+        "demucs": 9703,
+        "filter": 0,
+        "encode": 34
+      },
+      "frames": 51376,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 80,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 18,
+        "decode": 53,
+        "demucsInit": 6164,
+        "demucs": 8721,
+        "filter": 0,
+        "encode": 58
+      },
+      "frames": 54243,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 51200,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 81,
+      "speech": true,
+      "format": "flac",
+      "phase": "done",
+      "timings": {
+        "copy": 18,
+        "decode": 45,
+        "demucsInit": 6012,
+        "demucs": 9512,
+        "asrInit": 2414,
+        "asr": 8421,
+        "filter": 0,
+        "encode": 132
+      },
+      "frames": 271656,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 247640,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [],
+      "applied": 1,
+      "error": ""
+    },
+    {
+      "index": 82,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 13,
+        "decode": 87,
+        "demucsInit": 6189,
+        "demucs": 9165,
+        "filter": 0,
+        "encode": 33
+      },
+      "frames": 59975,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 56424,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 83,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 29,
+        "demucsInit": 6234,
+        "demucs": 10144,
+        "filter": 0,
+        "encode": 43
+      },
+      "frames": 62843,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 58514,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 84,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 19,
+        "decode": 77,
+        "demucsInit": 6772,
+        "demucs": 10460,
+        "filter": 0,
+        "encode": 89
+      },
+      "frames": 65709,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 61649,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 85,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 9,
+        "demucsInit": 6474,
+        "demucs": 10548,
+        "filter": 0,
+        "encode": 34
+      },
+      "frames": 68576,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 63738,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 86,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 13,
+        "decode": 34,
+        "demucsInit": 6382,
+        "demucs": 10769,
+        "filter": 0,
+        "encode": 48
+      },
+      "frames": 71442,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 66873,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 87,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 11,
+        "demucsInit": 6283,
+        "demucs": 9858,
+        "filter": 0,
+        "encode": 48
+      },
+      "frames": 74309,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 68963,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 88,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 71,
+        "demucsInit": 6291,
+        "demucs": 9428,
+        "filter": 0,
+        "encode": 68
+      },
+      "frames": 77175,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 71053,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 89,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 16,
+        "decode": 38,
+        "demucsInit": 6614,
+        "demucs": 9446,
+        "filter": 0,
+        "encode": 44
+      },
+      "frames": 48509,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 45975,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 90,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 31,
+        "demucsInit": 6266,
+        "demucs": 9087,
+        "filter": 0,
+        "encode": 42
+      },
+      "frames": 51377,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 48065,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 91,
+      "speech": true,
+      "format": "m4a",
+      "phase": "done",
+      "timings": {
+        "copy": 18,
+        "decode": 31,
+        "demucsInit": 6136,
+        "demucs": 9089,
+        "asrInit": 2250,
+        "asr": 8208,
+        "filter": 0,
+        "encode": 93
+      },
+      "frames": 272538,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 248685,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [],
+      "applied": 1,
+      "error": ""
+    },
+    {
+      "index": 92,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 17,
+        "decode": 82,
+        "demucsInit": 6345,
+        "demucs": 9093,
+        "filter": 0,
+        "encode": 60
+      },
+      "frames": 57110,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 53289,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 93,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 14,
+        "decode": 43,
+        "demucsInit": 5875,
+        "demucs": 9418,
+        "filter": 0,
+        "encode": 48
+      },
+      "frames": 59975,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 56424,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 94,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 15,
+        "decode": 176,
+        "demucsInit": 7944,
+        "demucs": 11454,
+        "filter": 0,
+        "encode": 34
+      },
+      "frames": 62843,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 58514,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 95,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 18,
+        "decode": 58,
+        "demucsInit": 6156,
+        "demucs": 9294,
+        "filter": 0,
+        "encode": 49
+      },
+      "frames": 65709,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 61649,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 96,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 24,
+        "decode": 36,
+        "demucsInit": 6447,
+        "demucs": 10706,
+        "filter": 0,
+        "encode": 63
+      },
+      "frames": 68576,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 63738,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 97,
+      "speech": false,
+      "format": "flac",
+      "phase": "review",
+      "timings": {
+        "copy": 22,
+        "decode": 44,
+        "demucsInit": 6678,
+        "demucs": 8948,
+        "filter": 0,
+        "encode": 38
+      },
+      "frames": 71442,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 66873,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 98,
+      "speech": false,
+      "format": "mp3",
+      "phase": "review",
+      "timings": {
+        "copy": 20,
+        "decode": 32,
+        "demucsInit": 5980,
+        "demucs": 8472,
+        "filter": 0,
+        "encode": 51
+      },
+      "frames": 74308,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 68963,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 99,
+      "speech": false,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 24,
+        "decode": 10,
+        "demucsInit": 5743,
+        "demucs": 8258,
+        "filter": 0,
+        "encode": 49
+      },
+      "frames": 77175,
+      "channels": 2,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 71053,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [
+        "Достаточно громкого вокала нет. Распознавание пропущено. Прослушайте трек вручную."
+      ],
+      "applied": 0,
+      "error": ""
+    },
+    {
+      "index": 100,
+      "speech": true,
+      "format": "m4a",
+      "phase": "review",
+      "timings": {
+        "copy": 27,
+        "decode": 122,
+        "demucsInit": 6153,
+        "demucs": 8155,
+        "asrInit": 2303,
+        "asr": 7082,
+        "filter": 1,
+        "encode": 155
+      },
+      "frames": 273332,
+      "channels": 1,
+      "revision": 1,
+      "exported": {
+        "revision": 1,
+        "bytes": 249730,
+        "limited": 0
+      },
+      "vocalBlocks": 1,
+      "issues": [],
+      "applied": 1,
+      "error": ""
+    }
+  ],
+  "analysisMs": 2300187,
+  "exportMs": 7394,
+  "uniqueFingerprints": 100,
+  "demucs": 100,
+  "whisper": 11,
+  "workers": 788
+}

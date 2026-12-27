@@ -1,0 +1,41 @@
+{
+  "delaySamples": [
+    1105,
+    1105,
+    1105
+  ],
+  "regions": [
+    {
+      "channel": 1,
+      "at": 0.23,
+      "relativeDb": -22.485070736200463,
+      "outsideRms": 5.961192908321658e-05
+    },
+    {
+      "channel": 1,
+      "at": 8.7,
+      "relativeDb": -22.54462123200034,
+      "outsideRms": 5.961192908321658e-05
+    },
+    {
+      "channel": 2,
+      "at": 0.23,
+      "relativeDb": -23.162038059966807,
+      "outsideRms": 5.974212009086103e-05
+    },
+    {
+      "channel": 2,
+      "at": 8.7,
+      "relativeDb": -23.040519748691075,
+      "outsideRms": 5.974212009086103e-05
+    }
+  ],
+  "frames": {
+    "independentInput": 485100,
+    "browserInput": 485099,
+    "mp3WithPadding": 487296
+  },
+  "audioStreams": 1,
+  "otherStreams": 0,
+  "tags": []
+}

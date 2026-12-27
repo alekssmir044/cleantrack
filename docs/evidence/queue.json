@@ -1,0 +1,48 @@
+{
+  "elapsedMs": 478962,
+  "queueSize": 102,
+  "exported": 100,
+  "failed": 2,
+  "stages": {
+    "copy": {
+      "count": 100,
+      "sumMs": 4843,
+      "maxMs": 882
+    },
+    "decode": {
+      "count": 6,
+      "sumMs": 1650,
+      "maxMs": 528
+    },
+    "demucsInit": {
+      "count": 6,
+      "sumMs": 95625,
+      "maxMs": 20483
+    },
+    "demucs": {
+      "count": 6,
+      "sumMs": 253870,
+      "maxMs": 70630
+    },
+    "asrInit": {
+      "count": 3,
+      "sumMs": 22827,
+      "maxMs": 8783
+    },
+    "asr": {
+      "count": 3,
+      "sumMs": 90887,
+      "maxMs": 33445
+    },
+    "reuse": {
+      "count": 94,
+      "sumMs": 6592,
+      "maxMs": 209
+    },
+    "encode": {
+      "count": 100,
+      "sumMs": 12670,
+      "maxMs": 998
+    }
+  }
+}

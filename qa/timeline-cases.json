@@ -1,0 +1,18 @@
+{
+  "scope": "Editor and render tests only. These are synthetic inputs to adapters, never model output or production demo content.",
+  "timeUnit": "seconds",
+  "duration": 12,
+  "sampleRateHz": 44100,
+  "paddingForTestMs": 0,
+  "cases": [
+    {"inputs":[[0,0.2],[11.7,12]],"expectedEditedFrames":22050,"test":"start and end boundaries"},
+    {"inputs":[[5.7,6.1],[5.9,6.2],[6.2,6.3]],"expectedEditedFrames":26460,"test":"union, touching endpoints, overlap-add region"},
+    {"inputs":[[7.65,7.95]],"expectedEditedFrames":13230,"test":"window transition at 7.8 s"},
+    {"inputs":[[1,2],[1,2]],"expectedEditedFrames":44100,"test":"duplicate"},
+    {"inputs":[[1,1],[9,8],[6,null]],"expectedEditedFrames":0,"test":"invalid machine marks never edit"},
+    {"inputs":[[1,1.3]],"status":"yellow","expectedEditedFrames":0,"test":"unconfirmed mark"},
+    {"inputs":[[1,1.3]],"status":"accepted","expectedEditedFrames":13230,"test":"user accepted"},
+    {"inputs":[[1,1.3]],"status":"rejected","expectedEditedFrames":0,"test":"user rejected"}
+  ],
+  "expectedEditedFramesDefinition": "Union of half-open spans after rounding endpoints to nearest sample and before fade, not the count of samples with nonzero difference."
+}
