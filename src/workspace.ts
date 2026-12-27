@@ -1,22 +1,27 @@
+import { clearOldExports } from './audio/export.ts'
 import { audioSuffix, inputFormats } from './audio/formats.ts'
-import { analyzedState, defaultRules, errorText, isAbort, newTrack, phaseNames, type Rules, type Track } from './domain.ts'
-import { forget, readRules, readTracks, save, saveRules } from './storage/db.ts'
-import { diskSpace, folder, exportPath, inspectVocal, maybeFile, removeEntry } from './storage/files.ts'
+import { complete, canExport, errorText, isAbort, newTrack, phaseNames, type Track } from './domain.ts'
+import { forget, readTracks, save } from './storage/db.ts'
+import { diskSpace, folder, exportPath, legacyPath, inspectVocal, maybeFile, removeEntry } from './storage/files.ts'
 import { compatible, reuse } from './engine/reuse.ts'
 import { analyze, type Progress } from './engine/analyze.ts'
 import { install, saveSource, type InstallProgress } from './engine/jobs.ts'
 import { installedBytes, totalBytes } from './engine/models.ts'
-import { windowCount } from './audio/windows.ts'
+import type { Format } from './audio/render.ts'
 import { tracksLabel } from './report.ts'
 
 export type Job = 'saving' | 'install' | 'process' | 'editor' | 'export' | 'maintenance'
 export const readyToRun = (t:Track) => t.sourceReady && (t.phase==='queued' || t.phase==='paused')
-export const hasVoice = (t:Track) => t.frames>0 && t.vocalBlocks===windowCount(t.frames)
-export const recoverable = (t:Track) => hasVoice(t) && t.sourceReady && (t.analyzed || t.phase==='error' || t.phase==='paused' || t.phase==='cancelled')
+export const recoverable = canExport
 
 export class Workspace {
   tracks:Track[]=[]
-  rules=defaultRules()
+  format:Format='wav'
+  setFormat(format:Format) {
+    this.format=format
+    try {localStorage.setItem('cleantrack-export',format)} catch { /* Per-session preference. */ }
+    this.change()
+  }
   modelsSize=0
   preparation?:InstallProgress
   modelError=''
@@ -44,11 +49,11 @@ export class Workspace {
     void this.clearTemporaryArchives().catch(()=>{})
     this.modelsSize=await installedBytes()
     this.storage=await diskSpace()
-    this.rules=await readRules()
+    try {if(localStorage.getItem('cleantrack-export')==='mp3') this.format='mp3'} catch { /* Default WAV. */ }
     this.tracks=await readTracks()
     for (const t of this.tracks) {
       let dirty=false
-      if (['separate','decode','asr','saving'].includes(t.phase)) {
+      if (['separate','decode','saving'].includes(t.phase)) {
         t.phase='paused'
         dirty=true
       }
@@ -62,15 +67,20 @@ export class Workspace {
         }
       } else if (!t.sourceReady) {
         t.sourceReady=true
-        t.phase=t.analyzed?analyzedState(t):'paused'
+        t.phase=t.analyzed && complete(t)?'done':'paused'
         t.error=''
         dirty=true
       }
+      if (t.legacyExport) {
+        const old=await maybeFile(t.id,legacyPath(t.legacyExport.revision))
+        if (old?.size!==t.legacyExport.bytes) {t.legacyExport=undefined;dirty=true}
+      }
       if (t.exported) {
-        const out=await maybeFile(t.id,exportPath(t.exported.revision))
+        const out=await maybeFile(t.id,exportPath(t.exported.revision,t.exported.layer,t.exported.format))
         if (out?.size!==t.exported.bytes) {t.exported=undefined;dirty=true}
       }
       if (dirty) await save(t)
+      await clearOldExports(t).catch(()=>{})
     }
   }
 
@@ -139,12 +149,6 @@ export class Workspace {
     }
   }
 
-  async configure(rules:Rules) {
-    await saveRules(rules)
-    this.rules=rules
-    this.change()
-  }
-
   private fail(t:Track, stage:string, error:unknown) {
     t.error=stage+' — '+errorText(error)
     t.failures.push(t.error)
@@ -162,7 +166,7 @@ export class Workspace {
     t.fingerprint=result.hash
     t.sourceReady=true
     t.error=''
-    t.phase=t.analyzed?analyzedState(t):'queued'
+    t.phase=t.analyzed && complete(t)?'done':'queued'
     t.timings.copy=Math.round(performance.now()-start)
   }
 
@@ -219,6 +223,7 @@ export class Workspace {
       this.active=t
       await this.copy(t,file,signal)
       await save(t)
+      if (t.phase==='done') await this.checkFiles(t)
     })
     this.notice('Совпадение SHA-256 подтверждено. Исходник снова доступен.')
   }
@@ -230,14 +235,13 @@ export class Workspace {
     if (this.modelsReady) {
       this.modelsSize=await installedBytes()
       if (!this.modelsReady) {
-        this.modelError='В кеше нет части файлов. Восстановите модели перед обработкой.'
+        this.modelError='Модель недоступна. Восстановите Demucs перед разделением.'
         this.change()
         return
       }
     }
     if (!this.modelsReady && !await this.prepare()) return
-    // A single task owns both workers, one at a time. Never launch across
-    // tracks with Promise.all, even after an individual decoder/ASR failure.
+    // One heavy worker at a time, even when the previous track failed.
     await this.task('process',async()=>{
       for (const t of selected) {
         if (this.stopMode==='pause' || this.stopMode==='stop') break
@@ -251,9 +255,9 @@ export class Workspace {
         this.change()
         try {
           const match=this.tracks.find(source=>compatible(source,t))
-          if (!match || !await reuse(match,t,this.rules,local.signal,this.update)) {
+          if (!match || !await reuse(match,t,local.signal,this.update)) {
             local.signal.throwIfAborted()
-            await analyze(t,this.rules,local.signal,this.update)
+            await analyze(t,local.signal,this.update)
           }
         } catch (error) {
           if (isAbort(error)) {
@@ -262,12 +266,12 @@ export class Workspace {
             const stage=t.phase
             // A missing model is shared by the entire queue. Stop only
             // for that verifiable condition, not a bad individual track.
-            if (stage==='asr' || stage==='separate') {
+            if (stage==='separate') {
               this.modelsSize=await installedBytes().catch(()=>this.modelsSize)
               if (!this.modelsReady) {
-                this.modelError='В кеше нет части файлов. Повторите подготовку моделей, затем продолжите обработку.'
+                this.modelError='Повторите подготовку Demucs и продолжите разделение.'
                 this.stopMode='pause'
-                error=new Error('Файл модели недоступен. Подготовьте модели и повторите с сохранённого этапа.')
+                error=new Error('Файл модели недоступен. Подготовьте Demucs и повторите с сохранённого этапа.')
               }
             }
             this.fail(t,phaseNames[stage],error)
@@ -281,7 +285,7 @@ export class Workspace {
 
   async retry(t:Track) {
     if (!t.sourceReady) throw new Error('Сначала привяжите исходник.')
-    if (t.analyzed && (t.phase==='done' || t.phase==='review')) throw new Error('Для готового трека используйте повторный фильтр в редакторе.')
+    if (canExport(t)) return
     t.queued=true
     t.phase='queued'
     await save(t)
@@ -295,7 +299,7 @@ export class Workspace {
     this.change()
   }
   async archiveFinished() {
-    for (const t of this.queue) if (t.analyzed || ['error','cancelled','missing'].includes(t.phase)) {
+    for (const t of this.queue) if (canExport(t) || ['error','cancelled','missing'].includes(t.phase)) {
       t.queued=false
       await save(t)
     }

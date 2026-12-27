@@ -25,7 +25,7 @@ export async function launch(label,{allowInstallRequest}={}) {
   page.setDefaultTimeout(15000)
   page.on('pageerror',err=>{log('page error',err.message);issues.push(err.message)})
   page.on('console',m=>{
-    if (m.type()==='error'||m.type()==='warning') log(m.type(),m.text().slice(0,200))
+    if (m.type()==='error'||m.type()==='warning') log(m.type(),m.text().split('?')[0].slice(0,200))
     if (/content security policy/i.test(m.text())) issues.push(m.text().slice(0,150))
   })
   page.on('worker',worker=>{workers.push(new URL(worker.url()).pathname)})
@@ -112,18 +112,20 @@ export async function launch(label,{allowInstallRequest}={}) {
     assert.equal(info[1],!process.env.SINGLE)
   }
   async function install() {
-    if ((await page.locator('.model-status').innerText()).includes('готовы')) return
+    if ((await page.locator('.model-status').innerText()).includes('Demucs готов')) return
     const t=Date.now()
     await act('install')
-    await page.waitForFunction(()=>document.querySelector('.model-status')?.textContent.includes('готовы') || document.querySelector('.setup [data-action="models"]'),undefined,{timeout:100000})
-    assert.match(await page.locator('.model-status').innerText(),/готовы/)
+    await page.waitForFunction(()=>document.querySelector('.model-status')?.textContent.includes('Demucs готов') || document.querySelector('.setup [data-action="models"]'),undefined,{timeout:330000})
+    assert.match(await page.locator('.model-status').innerText(),/Demucs готов/)
     log('installed ms',Date.now()-t)
   }
   async function offline() {
+    await page.waitForSelector('html[data-offline="ready"]',{timeout:45000})
     await ctx.setOffline(true)
     const resp=await page.reload({waitUntil:'domcontentloaded'})
     assert.equal(resp.fromServiceWorker(),true,'Offline navigation must be served by service worker')
     await page.waitForSelector('h1',{timeout:20000})
+    await page.waitForSelector('html[data-offline="ready"]',{timeout:20000})
     log('offline',await page.evaluate(()=>[!navigator.onLine,!!navigator.serviceWorker.controller,window.crossOriginIsolated]))
     assert.equal(await page.evaluate(()=>navigator.onLine),false)
     assert.equal(await page.evaluate(()=>crossOriginIsolated),!process.env.SINGLE)
@@ -133,18 +135,9 @@ export async function launch(label,{allowInstallRequest}={}) {
     await chooser.setFiles(files)
     await page.waitForSelector('.track-row')
   }
-  async function dictionary(word='Фонарь') {
-    await act('dictionary')
-    if (!((await page.locator('.custom-list').allTextContents()).join(' ').toLowerCase().includes(word.toLowerCase()))) {
-      await page.locator('#custom-word').fill(word)
-      await page.locator('#custom-word').press('Enter')
-      await page.waitForSelector('.custom-list li')
-    }
-    await act('close-modal')
-  }
   async function waitForEnd(timeout=200000) {
-    await page.waitForSelector('.track-row.active, .review-btn, .row-hint.fail')
-    await page.waitForFunction(()=>!document.querySelector('.track-row.active,[data-action=pause],.install-progress') && !!document.querySelector('.review-btn,.row-hint.fail'),null,{timeout})
+    await page.waitForSelector('.track-row.active, .open-btn, .row-hint.fail')
+    await page.waitForFunction(()=>!document.querySelector('.track-row.active,[data-action=pause],.install-progress') && !!document.querySelector('.open-btn,.row-hint.fail'),null,{timeout})
     const tracks=await state()
     log('states',tracks.map(t=>[t.phase,t.error,t.marks.length]))
     return tracks
@@ -159,5 +152,5 @@ export async function launch(label,{allowInstallRequest}={}) {
     await ctx.close()
     if (!failed) assert.deepEqual(issues,[])
   }
-  return {page,ctx,act,choice,snapshot,download,state,requests,issues,workers,start,install,offline,add,dictionary,waitForEnd,finish,log}
+  return {page,ctx,act,choice,snapshot,download,state,requests,issues,workers,start,install,offline,add,waitForEnd,finish,log}
 }

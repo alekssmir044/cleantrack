@@ -10,7 +10,28 @@ self.addEventListener('install', event => {
     await cache.addAll([...FILES].map(path => new Request(path,{cache:'reload',credentials:'omit'})))
   })())
 })
-// Defer upgrades while an older tab is still using its worker chunks.
+// The application holds an exclusive browser lock. A new entrypoint on
+// /stems can safely replace the earlier cache once its own files are ready.
+self.addEventListener('message', event => {
+  if (event.data?.type === 'probe-shell') {
+    // The old controller can remain active during an upgrade. Only the
+    // controller with the same bundle and a complete cache may report ready.
+    if (!FILES.has(event.data.entry)) return
+    event.waitUntil((async () => {
+      const cache = await caches.open(VERSION)
+      const stored = new Set((await cache.keys()).map(request => new URL(request.url).pathname))
+      if ([...FILES].every(path => stored.has(path))) {
+        event.source?.postMessage({type:'shell-ready',entry:event.data.entry})
+      }
+    })())
+    return
+  }
+  if (event.data?.type !== 'check-entry') return
+  const path = event.data.entry
+  if (typeof path === 'string' && /^\/assets\/index-[\w-]+\.js$/.test(path) && FILES.has(path)) {
+    event.waitUntil(self.skipWaiting())
+  } else event.source?.postMessage({type:'update-pending'})
+})
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
@@ -29,12 +50,24 @@ self.addEventListener('fetch', event => {
     event.respondWith(Response.redirect(url,302))
     return
   }
-  const key = url.pathname === '/' || url.pathname === '/start' ? '/index.html' : url.pathname
+  const key = url.pathname === '/' || url.pathname === '/start' || url.pathname === '/stems' ? '/index.html' : url.pathname
   if (!FILES.has(key)) return
   event.respondWith((async () => {
+    if ((url.pathname === '/stems' || url.pathname === '/') && request.mode === 'navigate') {
+      try {
+        const current = await fetch(request)
+        if (current.ok) return current
+      } catch { /* Offline restart with the last complete shell. */ }
+    }
     const cache = await caches.open(VERSION)
     const result = await cache.match(key)
-    if (result) return result
+    if (result) {
+      // Static hosts may canonicalize /index.html to /. A navigation with
+      // manual redirects must receive the final document without a URL list.
+      if (result.redirected && request.mode === 'navigate')
+        return new Response(result.body,{headers:result.headers,status:result.status})
+      return result
+    }
     const response = await fetch(request)
     if (response.ok && response.type === 'basic') await cache.put(key,response.clone())
     return response

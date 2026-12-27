@@ -1,42 +1,37 @@
-import { analyzedState, isAbort, type Rules, type Track } from '../domain.ts'
+import { isAbort, type Track } from '../domain.ts'
 import { maybeFile, reserve, unpackVocal, vocalPath, writeFile } from '../storage/files.ts'
-import { HOP } from './runtime.ts'
+import { HOP, analysisVersion } from './runtime.ts'
 import { windowCount } from '../audio/windows.ts'
 import { PEAK_STRIDE } from '../audio/decode.ts'
 import { releaseSamples } from '../audio/release.ts'
-import { filter } from '../words/filter.ts'
 import { save } from '../storage/db.ts'
 import type { Notify } from './analyze.ts'
 
-// Bump when model digests, decode, windowing or timestamp alignment change.
-// Rules, word choices, review decisions and exports are never reused.
-export const analysisVersion='ht-2ef0d75_whisper-65caa70_pcm44100_align5'
+export { analysisVersion }
 
 export function compatible(source:Track,target:Track) {
-  return source!==target && source.analyzed && (source.phase==='done' || source.phase==='review') &&
+  return source!==target && source.analyzed && source.phase==='done' &&
     !!source.fingerprint && source.fingerprint===target.fingerprint && source.size===target.size &&
     source.name.toLowerCase().endsWith(target.name.slice(target.name.lastIndexOf('.')).toLowerCase()) &&
     source.analysisVersion===analysisVersion && source.vocalBlocks===windowCount(source.frames) &&
-    source.frames>0 && !target.analyzed && !target.vocalBlocks && !target.parts.length
+    source.frames>0 && !target.analyzed && !target.vocalBlocks
 }
 
-export function assignAnalysis(source:Track,target:Track,rules:Rules) {
-  if (!compatible(source,target)) throw new Error('Для этого исходника требуется отдельный анализ.')
-  const base=structuredClone({
-    frames:source.frames,channels:source.channels,vocalBlocks:source.vocalBlocks,vocalBytes:source.vocalBytes,
-    partCount:source.partCount,parts:source.parts,words:source.words,gaps:source.gaps,issues:source.issues,
-    transcript:source.transcript,rules:target.rules??rules
-  })
-  Object.assign(target,base)
-  target.marks=filter(base.words,base.gaps,base.frames,base.rules)
+// The two projects own distinct files. Only copy separation metadata,
+// never edits or exports made using the original track.
+export function assignAnalysis(source:Track,target:Track) {
+  if (!compatible(source,target)) throw new Error('Для этого исходника нужно разделить дорожки заново.')
+  target.frames=source.frames
+  target.channels=source.channels
+  target.vocalBlocks=source.vocalBlocks
+  target.vocalBytes=source.vocalBytes
   target.revision++
-  target.checked=false
   target.analysisVersion=analysisVersion
   target.analyzed=true
-  target.phase=analyzedState(target)
+  target.phase='done'
 }
 
-export async function reuse(source:Track,target:Track,rules:Rules,signal:AbortSignal,notify:Notify) {
+export async function reuse(source:Track,target:Track,signal:AbortSignal,notify:Notify) {
   const started=performance.now()
   if (!compatible(source,target)) return false
   notify({label:'Проверяем совпадение исходников',value:0})
@@ -58,10 +53,10 @@ export async function reuse(source:Track,target:Track,rules:Rules,signal:AbortSi
       return false
     }
     await writeFile(target.id,vocalPath(i),file,signal)
-    notify({label:'Копируем сохранённый анализ',value:(i+1)/source.vocalBlocks})
+    notify({label:'Копируем готовые дорожки',value:(i+1)/source.vocalBlocks})
   }
   signal.throwIfAborted()
-  assignAnalysis(source,target,rules)
+  assignAnalysis(source,target)
   target.timings.reuse=Math.round(performance.now()-started)
   target.error=''
   await save(target)

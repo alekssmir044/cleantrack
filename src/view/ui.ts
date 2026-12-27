@@ -16,14 +16,11 @@ const icons = {
   info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5m0-9v.4',
   help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M9.3 9a2.8 2.8 0 1 1 4.1 2.5q-1.4.7-1.4 2.1M12 17v.1',
   chip:'M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm2 4h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
-  sliders:'M3 7h3m4 0h11M3 17h11m4 0h3M8 4.5a2.5 2.5 0 1 0 .01 0M16 14.5a2.5 2.5 0 1 0 .01 0',
-  dictionary:'M5 20V5q0-2 2-2h12v15H7a2 2 0 1 0 0 4h12v-4M9 8h6m-6 4h4',
   close:'m6 6 12 12M6 18 18 6',
   next:'m9 6 6 6-6 6', back:'M20 12H4m7-7-7 7 7 7',
   forward:'M4 12h16m-7-7 7 7-7 7',
   refresh:'M21 11a9 9 0 1 0-1 5m1-11v6h-6',
   trash:'M3 6h18M9 6V3h6v3m-10 0 1 14h12l1-14M10 10v6m4-6v6',
-  report:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4',
   search:'M18 10.5a7.5 7.5 0 1 0-15 0 7.5 7.5 0 0 0 15 0zm-2 5.5 5 5',
   alert:'M10.6 4.2q1.4-2.4 2.8 0l8.4 14.5q.7 1.4-1.1 1.4H3.3q-1.8 0-1.1-1.4ZM12 9v4m0 3.3v.2',
   undo:'M3 5v6h6M3 11l4-4a8 8 0 1 1 0 11',
@@ -87,6 +84,14 @@ export function registerNotice() {
   let timer=0
   return (message:string,bad=false)=>{
     clearTimeout(timer)
+    const status=document.querySelector<HTMLElement>('#export-state')
+    if (status) {
+      toast.classList.remove('visible')
+      status.textContent=message
+      status.classList.toggle('fail',bad)
+      timer=window.setTimeout(()=>{status.textContent=''},bad?8500:4500)
+      return
+    }
     toast.className=bad?'bad':''
     toast.innerHTML=icon(bad?'alert':'done')+`<span>${html(message)}</span>`+tool('dismiss','Закрыть сообщение','close')
     toast.classList.add('visible')

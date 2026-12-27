@@ -2,17 +2,15 @@ import './view/style.css'
 import './view/dialogs.css'
 import './view/editor.css'
 import { Workspace, recoverable } from './workspace.ts'
-import { canExport, errorText, isAbort, needsReview, type Category, type Track } from './domain.ts'
-import { normalize, isCustomWord } from './words/lexicon.ts'
-import { archive, batches, ZIP_PART } from './storage/archive.ts'
-import { maybeFile, removeEntry, writeFile } from './storage/files.ts'
+import { canExport, errorText, isAbort, type Track } from './domain.ts'
+import { archive, batches, pairSize, ZIP_PART } from './storage/archive.ts'
+import { maybeFile, removeEntry, legacyPath } from './storage/files.ts'
 import { releaseSound } from './audio/release.ts'
-import { makePeaks, PEAK_STRIDE } from './audio/decode.ts'
-import { encode, estimateMp3, openSound } from './audio/export.ts'
-import { bytes, cleanNames, plural } from './report.ts'
+import { encode, retainDownload, openSound } from './audio/export.ts'
+import { bytes, cleanBase, uniqueBases, layerNames, audioName, plural } from './report.ts'
 import { editorPicker, footer, header, historyView, library, refreshProgress, tickTimer, type Page } from './view/library.ts'
 import { find, html, paint, registerNotice } from './view/ui.ts'
-import { Dialogs } from './view/dialogs.ts'
+import { Dialogs, offlineText } from './view/dialogs.ts'
 import { Editor } from './view/editor.ts'
 import { save } from './storage/db.ts'
 
@@ -20,8 +18,6 @@ interface PickerEnv {
   showSaveFilePicker?: (options:{suggestedName:string;types:{description:string;accept:Record<string,string[]>}[]})=>Promise<FileSystemFileHandle>
 }
 
-// The launcher bypasses any older offline shell once. Keep existing project hashes.
-if (location.pathname==='/start') history.replaceState(history.state,'','/'+location.search+location.hash)
 find('#startup').remove()
 find('#app').hidden=false
 
@@ -95,20 +91,9 @@ async function route() {
       const sound=await openSound(t,true,signal)
       try {
         ws.update({label:'Рисуем волну',value:.9})
-        const cachedPeaks=await maybeFile(t.id,'peaks')
-        const valid=cachedPeaks?.size===Math.ceil(t.frames/PEAK_STRIDE)*4
-        const peaks=valid?new Int16Array(await cachedPeaks.arrayBuffer()):makePeaks(sound.original)
-        signal.throwIfAborted()
-        if (!valid) {
-          try {await writeFile(t.id,'peaks',new Blob([peaks]),signal)}
-          catch (error) {
-            if (isAbort(error)) throw error
-            notice('Не удалось сохранить волну. '+errorText(error),true)
-          }
-        }
         signal.throwIfAborted()
         if (targetId!==t.id) return
-        editor=new Editor(host,t,sound,peaks,ws,dialog)
+        editor=new Editor(host,t,sound,ws)
         history.replaceState(null,'','#editor/'+t.id)
       } finally {
         if (editor?.sound!==sound) releaseSound(sound)
@@ -134,81 +119,92 @@ function deliver(blob:Blob,name:string) {
   link.remove()
   window.setTimeout(()=>{URL.revokeObjectURL(link.href);urls.delete(link.href)},60_000)
 }
-async function exportTracks(zip:boolean,one?:Track) {
-  const list=one?[one]:ws.queue.filter(canExport)
-  if (!list.length || !list.every(canExport)) throw new Error('Сначала завершите анализ.')
+async function downloadTrack(t:Track,layer:'vocals'|'instrumental'|'result') {
+  if (!canExport(t)) throw new Error('Сначала завершите разделение.')
+  if (layer==='result' && (!t.marks.length || editor?.session.draft))
+    throw new Error('Сначала примените или снимите выделение.')
+  const current=editor?.track===t?editor:undefined
+  current?.player.pause()
+  const format=ws.format
+  dialog.busy(layerNames[layer]+' · '+format.toUpperCase())
+  try {
+    await ws.task('export',async signal=>{
+      ws.update({label:'Готовим дорожку',value:0})
+      const file=await encode(t,signal,value=>ws.update({label:layerNames[layer],value}),layer,format,current?.sound)
+      signal.throwIfAborted()
+      retainDownload(t,file)
+      deliver(file,audioName(cleanBase(t.name),layer,format))
+      const limited=t.exported?.limited??0
+      notice(limited?`Файл готов. Ограничены пики сигнала · ${limited}.`:`${layerNames[layer]} · ${format.toUpperCase()} передан в загрузки браузера.`,!!limited)
+    })
+  } catch (error) {
+    if (!isAbort(error)) {
+      t.failures.push('Экспорт — '+errorText(error))
+      await save(t)
+    }
+    throw error
+  } finally {
+    if (current && editor!==current) releaseSound(current.sound)
+    dialog.close()
+    schedule()
+  }
+}
+
+async function downloadPairs(one?:Track) {
+  const items=one?[one]:ws.queue.filter(canExport)
+  if (!items.length || !items.every(canExport)) throw new Error('Сначала завершите разделение.')
   editor?.player.pause()
-  if (editor?.session.draft) {
-    const answer=await dialog.choose('Есть выделение без решения',
-      '<p>Этот фрагмент останется как в оригинале. Для применения нажмите «Убрать» в редакторе.</p>',
-      [{id:'skip',label:'Скачать без новой правки'}])
-    if (!answer) return
+  const format=ws.format
+  const skipped=one?0:ws.queue.length-items.length
+  if (skipped || items.some(t=>t.marks.length) || editor?.session.draft) {
+    const yes=await dialog.choose('Скачать исходные дорожки?',
+      `<p>Для каждого готового трека в ZIP попадут вокал и инструментал целиком. Версию с ручными правками можно скачать отдельно в редакторе.</p>${skipped?`<p>Пропущено незавершённых треков · ${skipped}.</p>`:''}`,
+      [{id:'yes',label:'Скачать ZIP',style:'primary'}])
+    if (!yes) return
   }
-  const decision=await dialog.chooseExport(list,zip,zip?ws.queue.length-list.length:0)
-  if (!decision) return
-  if (decision==='review' && one) {
-    if (editor?.track===one) editor.reviewRemaining()
-    else if (location.hash==='#editor/'+one.id) await route()
-    else location.hash='editor/'+one.id
-    return
-  }
-  const items=decision==='checked'?list.filter(t=>t.checked && !needsReview(t)):list
   let direct: FileSystemFileHandle | undefined
   let groups=[items]
-  const size=items.reduce((n,t)=>n+estimateMp3(t),0)
-  if (zip && size>ZIP_PART) {
+  const size=items.reduce((n,t)=>n+pairSize(t,format),0)
+  const base=items.length===1?cleanBase(items[0].name)+' — дорожки':'Дорожки'
+  if (size>ZIP_PART) {
     const picker=(window as PickerEnv).showSaveFilePicker
+    const parts=batches(items,format)
     const action=await dialog.choose('Большой архив',
-      `<p>Примерно ${bytes(size)}. ${picker?'Можно записать ZIP прямо в выбранный файл. ':''}Для скачивания по частям будут подготовлены отдельные архивы примерно по 200 МБ.</p>`,
-      [{id:'direct',label:'Выбрать файл ZIP',style:'primary',disabled:!picker},{id:'parts',label:'Скачать частями'}])
+      `<p>Размер около ${bytes(size)}. ${picker?'Можно записать ZIP прямо в выбранный файл. ':''}${parts.length>1?'При скачивании частями обе дорожки одного трека попадут в один архив.':''}</p>`,
+      [{id:'direct',label:'Выбрать файл ZIP',style:'primary',disabled:!picker},{id:'parts',label:parts.length>1?'Скачать частями':'Скачать ZIP'}])
     if (!action) return
     if (action==='direct' && picker) {
-      direct=await picker.call(window,{suggestedName:'Чистые треки.zip',types:[{description:'ZIP с треками',accept:{'application/zip':['.zip']}}]})
-    } else groups=batches(items)
+      direct=await picker.call(window,{suggestedName:base+'.zip',types:[{description:'ZIP с дорожками',accept:{'application/zip':['.zip']}}]})
+    } else groups=parts
   }
-  const names=cleanNames(items.map(t=>t.name))
-  const failures=decision==='checked'?[]:ws.queue.flatMap((track,i)=>
-    !canExport(track) && track.failures.length?[{track,position:i+1}]:[])
+  const names=uniqueBases(items.map(t=>t.name))
   let offset=0
   for (let index=0; index<groups.length; index++) {
     const group=groups[index]
     const part=groups.length>1?` · часть ${index+1}`:''
     if (index>0 && !await dialog.choose('Часть '+(index+1)+' из '+groups.length,
       '<p>Сохраните предыдущую часть и продолжите скачивание.</p>',[{id:'continue',label:'Скачать следующую часть',style:'primary'}])) break
-    dialog.busy((zip?'Собираем архив':'Готовим MP3')+part)
+    const current=one && editor?.track===one?editor:undefined
+    dialog.busy('Собираем архив'+part)
     try {
       await ws.task('export',async signal=>{
-        ws.update({label:'Подготовка аудио',value:.02})
-        if (one) {
-          const [name]=cleanNames([one.name])
-          try {
-            const current=editor?.track===one?editor:undefined
-            const file=await encode(one,signal,value=>ws.update({label:'MP3 · 320 кбит/с',value}),current?.sound)
-              .finally(()=>{if (current && editor!==current) releaseSound(current.sound)})
-            deliver(file,name)
-            notice('MP3 подготовлен. Проверьте загрузки браузера.')
-          } catch (error) {
-            if (!isAbort(error)) {
-              one.failures.push('Экспорт — '+errorText(error))
-              await save(one)
-            }
-            throw error
-          }
-        } else {
-          const slot='download-'+crypto.randomUUID()+'.zip'
-          const result=await archive(group,signal,ws.update,direct,slot,names.slice(offset,offset+group.length),index===0?failures:[])
-          offset+=group.length
-          if (result.file) {
-            deliver(result.file,`Чистые треки${part}.zip`)
-            // Discard only the temporary transport file. All edited tracks,
-            // source files, cached MP3s and decisions remain in the library.
-            window.setTimeout(()=>void removeEntry('archives',slot).catch(()=>{}),300_000)
-          }
-          notice(`В архиве ${plural(result.added,'трек','трека','треков')}.`+
-            (result.omitted.length?` Пропущено из-за ошибок — ${result.omitted.length}.`:''),!!result.omitted.length)
+        ws.update({label:'Подготовка аудио',value:0})
+        const slot='download-'+crypto.randomUUID()+'.zip'
+        const result=await archive(group,signal,ws.update,format,names.slice(offset,offset+group.length),slot,direct,current?.sound)
+        offset+=group.length
+        if (result.file) {
+          deliver(result.file,base+part+'.zip')
+          window.setTimeout(()=>void removeEntry('archives',slot).catch(()=>{}),300_000)
         }
+        notice(`В архиве ${plural(result.added*2,'дорожка','дорожки','дорожек')}.`+
+          (result.omitted.length?` Пропущено треков · ${result.omitted.length}.`:'')+
+          (result.limited?` Ограничены пики сигнала · ${result.limited}.`:''),!!(result.omitted.length||result.limited))
       })
-    } finally {dialog.close();schedule()}
+    } finally {
+      if (current && editor!==current) releaseSound(current.sound)
+      dialog.close()
+      schedule()
+    }
   }
 }
 
@@ -222,27 +218,10 @@ function addFiles(selection:File[]) {
   }
   run(ws.add(selection))
 }
-async function editRule(action:'manual'|'auto') {
-  await ws.configure({...ws.rules,mode:action})
-}
-async function addWord() {
-  const input=find<HTMLInputElement>('#custom-word')
-  const word=normalize(input.value)
-  const error=find('#word-error')
-  if (!isCustomWord(word) || ws.rules.custom.includes(word)) {
-    error.textContent=isCustomWord(word)?'Это слово уже добавлено.':'Введите одно русское слово без пробелов.'
-    input.focus()
-    return
-  }
-  await ws.configure({...ws.rules,custom:[...ws.rules.custom,word]})
-  input.value=''
-  dialog.dictionary(ws)
-  find('#custom-word').focus()
-}
 async function prepare(files?:File[],verify=false) {
   if (await ws.prepare(files,verify)) {
     if (dialog.mode==='models') dialog.close()
-    notice(verify?'Все файлы моделей прошли проверку SHA-256.':'Модели проверены и сохранены в браузере.')
+    notice(verify?'Файл Demucs прошёл проверку SHA-256.':'Demucs проверен и сохранён в браузере.')
   }
 }
 async function action(el:HTMLElement) {
@@ -251,16 +230,10 @@ async function action(el:HTMLElement) {
   const t=trackId?ws.tracks.find(row=>row.id===trackId):undefined
   switch(cmd) {
     case 'add': files.click(); break
-    case 'auto': case 'manual': await editRule(cmd);break
     case 'models': dialog.models(ws);break
     case 'install': await prepare();break
     case 'verify-models': await prepare(undefined,true);break
     case 'import-models': modelFolder.click();break
-    case 'dictionary': editor?.player.pause();dialog.dictionary(ws);break
-    case 'delete-word':
-      await ws.configure({...ws.rules,custom:ws.rules.custom.filter((_,i)=>i!==Number(el.dataset.index))})
-      dialog.dictionary(ws)
-      break
     case 'storage':dialog.storage(ws);break
     case 'persist': {
       const persistent=await navigator.storage.persist()
@@ -279,23 +252,29 @@ async function action(el:HTMLElement) {
       break
     }
     case 'start':await ws.start();break
-    case 'zip':await exportTracks(true);break
+    case 'zip':await downloadPairs(t);break
     case 'archive':await ws.archiveFinished();break
     case 'answer':dialog.close(el.dataset.choice);break
     case 'close-modal':dialog.close();break
     case 'bind':bindTrack=t;rebindFile.click();break
-    case 'report':if (t) {editor?.player.pause();dialog.report(t)} break
     case 'skip':if (t) await ws.skip(t);break
     case 'retry':if (t) {location.hash='queue';await ws.retry(t)} break
     case 'toggle-queue':if (t) {
       await ws.toggleQueue(t,!t.queued)
       notice(t.queued?'Трек добавлен в очередь.':'Трек остался в истории.')
     } break
-    case 'review':if (t) {
+    case 'open':if (t) {
       if (location.hash==='#editor/'+t.id) await route()
       else location.hash='editor/'+t.id
     } break
-    case 'download':if (t) await exportTracks(false,t); break
+    case 'vocals-download':if (t) await downloadTrack(t,'vocals'); break
+    case 'instrumental-download':if (t) await downloadTrack(t,'instrumental'); break
+    case 'result-download':if (t) await downloadTrack(t,'result'); break
+    case 'legacy':if (t?.legacyExport) {
+      const file=await maybeFile(t.id,legacyPath(t.legacyExport.revision))
+      if (file?.size!==t.legacyExport.bytes) throw new Error('Прежний MP3 недоступен.')
+      deliver(file,cleanBase(t.name)+' — прежняя версия.mp3')
+    } break
     case 'delete':if (t) {
       const yes=await dialog.choose('Удалить трек из истории?',
         `<p>Локальная копия «${html(t.name)}», вокал, правки и экспорт в браузере будут удалены. Исходный файл на диске останется.</p>`,
@@ -327,20 +306,11 @@ function controls() {
     const el=(event.target as Element).closest<HTMLElement>('[data-action]')
     if (el && !el.matches(':disabled')) run(action(el))
   })
-  document.addEventListener('submit',e=>{
-    e.preventDefault()
-    if ((e.target as HTMLElement).id==='dictionary-form') run(addWord())
-  })
   document.addEventListener('change',e=>{
     const el=e.target
-    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return
-    if (el instanceof HTMLInputElement && el.type==='checkbox' && el.closest('.rules')) {
-      const key=el.name as Category
-      const rules={...ws.rules}
-      if (el.id==='sensitive') rules.sensitive=el.checked
-      else rules.enabled=el.checked?[...ws.rules.enabled,key]:ws.rules.enabled.filter(c=>c!==key)
-      run(ws.configure(rules))
-    } else if (editor && host.contains(el)) editor.change(el)
+    if (el instanceof HTMLSelectElement && el.id==='format') {
+      ws.setFormat(el.value==='mp3'?'mp3':'wav')
+    } else if (editor && el instanceof HTMLInputElement && host.contains(el)) editor.change(el)
   })
   document.addEventListener('input',e=>{
     const el=e.target
@@ -385,7 +355,7 @@ async function init() {
   if (!isSecureContext || !window.indexedDB || !navigator.storage?.getDirectory || !navigator.storage?.estimate ||
       !window.FileSystemFileHandle?.prototype?.createWritable || !window.caches ||
       !window.OfflineAudioContext || !window.Worker || !window.WebAssembly || !window.CompressionStream || !window.DecompressionStream) {
-    blocked('Нужны WebAssembly, Web Audio и локальное хранилище OPFS. Откройте приложение по локальному адресу в актуальном Chrome.')
+    blocked('Нужны WebAssembly, Web Audio и локальное хранилище OPFS. Откройте приложение в обычном окне актуального Chrome.')
     return
   }
   // In some private contexts the OPFS methods exist but opening the root
@@ -396,19 +366,45 @@ async function init() {
     return
   }
   if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-    void navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(registration=>{
-      const update=()=>notice('Доступна новая версия. Закройте все вкладки приложения и откройте его снова.')
-      if (registration.waiting) update()
-      registration.addEventListener('updatefound',()=>{
-        const next=registration.installing
-        next?.addEventListener('statechange',()=>{
-          if (next.state==='installed' && navigator.serviceWorker.controller) update()
-        })
-      })
-    }).catch(()=>{
-      notice('Офлайн-кеш недоступен. Не выключайте локальный сервер.',true)
+    const sw=navigator.serviceWorker
+    const entry=new URL(import.meta.url).pathname
+    const status=(ready:boolean)=>{
+      document.documentElement.dataset.offline=ready?'ready':'pending'
+      const label=dialog.root.querySelector('[data-offline-info]')
+      if (label) label.textContent=offlineText()
+    }
+    const probe=()=>{
+      status(false)
+      const current=sw.controller
+      if (!current) return
+      if (current.state==='activating') current.addEventListener('statechange',probe,{once:true})
+      else if (current.state==='activated') current.postMessage({type:'probe-shell',entry})
+    }
+    sw.addEventListener('message',event=>{
+      if (event.source===sw.controller && event.data?.type==='shell-ready' && event.data.entry===entry) status(true)
+      if (event.data?.type==='update-pending') notice('Доступна новая версия. Закройте все вкладки приложения и откройте его снова.')
     })
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{if (dialog.mode==='models') dialog.models(ws)})
+    sw.addEventListener('controllerchange',probe)
+    probe()
+    void navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(registration=>{
+      // /stems reaches the new shell even under a first-generation SW.
+      // Only switch right away when the waiting worker has this exact entry.
+      const activate=(next:ServiceWorker)=>{
+        if (!navigator.serviceWorker.controller) return
+        next.postMessage({type:'check-entry',entry})
+      }
+      const watch=(next:ServiceWorker|null)=>{
+        if (!next) return
+        if (next.state==='installed') activate(next)
+        else next.addEventListener('statechange',()=>{if (next.state==='installed') activate(next)})
+      }
+      watch(registration.waiting??registration.installing)
+      registration.addEventListener('updatefound',()=>watch(registration.installing))
+      if (sw.controller && document.documentElement.dataset.offline!=='ready' && !registration.installing && !registration.waiting)
+        void registration.update().catch(()=>{})
+    }).catch(()=>{
+      notice('Офлайн-кеш недоступен. Для повторного запуска потребуется подключение.',true)
+    })
   }
   ws.notice=notice
   await ws.init()

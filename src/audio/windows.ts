@@ -1,4 +1,4 @@
-import { HOP, OVERLAP, SR, WINDOW, ASR_RATE } from '../engine/runtime.ts'
+import { HOP, OVERLAP, WINDOW } from '../engine/runtime.ts'
 
 export type Channels = [Float32Array] | [Float32Array, Float32Array]
 export const windowCount = (length: number) =>
@@ -52,36 +52,4 @@ export function windowTail(estimate: Float32Array) {
     tail.set(estimate.subarray(ch * WINDOW + HOP, (ch + 1) * WINDOW), ch * OVERLAP)
   }
   return tail
-}
-
-// Rational 160/441 conversion. 64-tap Blackman-windowed sinc at 7.3 kHz.
-// Absolute sample positions avoid phase jumps and accumulated rounding.
-const RADIUS = 32
-const kernels = Array.from({length:160}, (_, phase) => {
-  const cutoff = 2 * 7300 / SR
-  const taps = new Float64Array(2 * RADIUS)
-  let sum = 0
-  for (let i=0; i<taps.length; ++i) {
-    const x = i - RADIUS + 1 - phase / 160
-    const a = Math.PI * x
-    const window = .42 + .5 * Math.cos(a / RADIUS) + .08 * Math.cos(2 * a / RADIUS)
-    taps[i] = window * (x === 0 ? cutoff : Math.sin(a * cutoff) / a)
-    sum += taps[i]
-  }
-  for (let i=0; i<taps.length; ++i) taps[i] /= sum
-  return taps
-})
-
-export function downsample(mono: Float32Array) {
-  const result = new Float32Array(Math.max(1, Math.round(mono.length * ASR_RATE / SR)))
-  for (let i=0; i<result.length; ++i) {
-    const p = i * 441
-    const base = Math.floor(p / 160) - RADIUS + 1
-    const kernel = kernels[p % 160]
-    const end = Math.min(kernel.length, mono.length - base)
-    let sum = 0
-    for (let k=Math.max(0, -base); k<end; k++) sum += kernel[k] * mono[base+k]
-    result[i] = sum
-  }
-  return result
 }

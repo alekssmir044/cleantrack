@@ -14,13 +14,16 @@ async function source(f:Asset, files:File[] | undefined,done:number) {
     return {stream:file.stream(), location:'Из папки'}
   }
   const opts: RequestInit = {credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'}
-  try {
-    const local=await fetch('/model-files/'+f.path,opts)
-    if (local.ok && local.body && Number(local.headers.get('Content-Length'))===f.bytes) {
-      return {stream:local.body, location:'С этого компьютера'}
-    }
-    await local.body?.cancel()
-  } catch { /* No optional local mirror. The only other source is the pinned public URL. */ }
+  // The optional /model-files mirror exists only in the local launcher.
+  if (['127.0.0.1','localhost','[::1]'].includes(location.hostname)) {
+    try {
+      const local=await fetch('/model-files/'+f.path,opts)
+      if (local.ok && local.body && Number(local.headers.get('Content-Length'))===f.bytes) {
+        return {stream:local.body, location:'С этого компьютера'}
+      }
+      await local.body?.cancel()
+    } catch { /* Continue with the pinned public URL. */ }
+  }
   const stream=await connectModel(f.url,opts,n=>{
     send({kind:'progress',done,file:f.path,label:`Повторяем подключение · ${n} из 2`})
   })
@@ -55,12 +58,12 @@ self.onmessage = async ({data}:{data:{files?:File[];verify?:boolean}})=>{
     let done=0
     if (data.verify) {
       // Read only from Cache Storage. Never contact a model host during
-      // verification, analysis, editing or export.
+      // verification, separation, editing or export.
       for (const f of models) {
         current=f.path
         if (!await verifyCached(cache,f,done)) {
           await cache.delete(assetKey(f))
-          throw new Error('Файл не прошёл проверку. Повторите подготовку или выберите папку с моделями.')
+          throw new Error('Файл не прошёл проверку. Повторите подготовку или выберите папку с Demucs.')
         }
         done+=f.bytes
       }
@@ -98,7 +101,7 @@ self.onmessage = async ({data}:{data:{files?:File[];verify?:boolean}})=>{
       // Cache.put commits only when the verified stream closes successfully.
       try {
         await cache.put(assetKey(f),new Response(verified,{headers:{
-          'Content-Type': f.path.endsWith('json')?'application/json':'application/octet-stream',
+          'Content-Type':'application/octet-stream',
           'Content-Length':String(f.bytes), 'X-Verified-SHA256':f.sha256
         }}))
       } catch (error) { throw failure ? new Error(failure) : error }
@@ -110,7 +113,7 @@ self.onmessage = async ({data}:{data:{files?:File[];verify?:boolean}})=>{
   } catch(error) {
     const reason=errorText(error)
     const message = /failed to fetch|networkerror|load failed/i.test(reason) ?
-      'Не удалось скачать файл. Проверьте интернет или выберите папку с моделями.' : reason
+      'Не удалось скачать файл. Проверьте интернет или выберите папку с Demucs.' : reason
     send({kind:'error',message:[current,message].filter(Boolean).join(' — ')})
   }
 }

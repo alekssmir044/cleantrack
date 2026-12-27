@@ -3,8 +3,7 @@ import {resolve} from 'node:path'
 
 const destination=resolve('dist','licenses')
 await mkdir(destination,{recursive:true})
-const libraryNames=['@huggingface/transformers','@huggingface/tokenizers','@huggingface/jinja',
-  '@zip.js/zip.js','wasm-media-encoders','@swc/helpers']
+const libraryNames=['@zip.js/zip.js','wasm-media-encoders','@swc/helpers']
 let index='Чистый трек · Сторонние компоненты\n\n'
 for (const name of libraryNames) {
   const pkg=JSON.parse(await readFile('node_modules/'+name+'/package.json','utf8'))

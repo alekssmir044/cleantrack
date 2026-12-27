@@ -1,0 +1,122 @@
+{
+  "zipBytes": 18100500,
+  "crc": true,
+  "order": true,
+  "uniqueNames": 200,
+  "pairs": 100,
+  "repeatedPairsByteIdentical": 96,
+  "distinctAudioFiles": 8,
+  "decodedMp3": 200,
+  "mpegFrames": 17286,
+  "sampleRate": 44100,
+  "cbrKbps": 320,
+  "mono": 194,
+  "stereo": 6,
+  "durations": [
+    {
+      "sourceSeconds": 2,
+      "secondsWithPadding": 2.0375510204081633,
+      "files": 194
+    },
+    {
+      "sourceSeconds": 4,
+      "secondsWithPadding": 4.048979591836734,
+      "files": 2
+    },
+    {
+      "sourceSeconds": 12,
+      "secondsWithPadding": 12.042448979591837,
+      "files": 4
+    }
+  ],
+  "controls": [
+    {
+      "name": "Дубль",
+      "channels": 1,
+      "seconds": 2,
+      "Вокал": {
+        "sha256": "143c57961751391f100c95d76eaf7b991df56f440e9623284161371b84c0545e",
+        "rms": 6.979869331034784e-06
+      },
+      "Инструментал": {
+        "sha256": "8d9b261ba1e0a39d6be0e16548048ec879b54bc8ac50bebf8d716b3f189bf2f7",
+        "rms": 0.032836348234854956
+      }
+    },
+    {
+      "name": "Дубль (2)",
+      "channels": 2,
+      "seconds": 4,
+      "Вокал": {
+        "sha256": "370565afb431cb68b1b8025d052903a0e726a8771688e8436d6f13db52ff5494",
+        "rms": 0.09604174613724478
+      },
+      "Инструментал": {
+        "sha256": "9c5a0ee8dfaba763c5c06e27f91dea043211c571ba51e29052e0810ac8d5e601",
+        "rms": 0.03133439453416395
+      },
+      "backgroundTones": [
+        {
+          "hz": 253,
+          "amplitude": 0.03715786738073106,
+          "oppositeFrequency": 0.004675261989603518
+        },
+        {
+          "hz": 461,
+          "amplitude": 0.040254905030300624,
+          "oppositeFrequency": 0.005558121958968493
+        }
+      ]
+    },
+    {
+      "name": "Стерео",
+      "channels": 2,
+      "seconds": 12,
+      "Вокал": {
+        "sha256": "702602c81c189ed992bca93b2b0bb57d818e2d9b9e5995e5ed4e34cc6a87580a",
+        "rms": 1.0000471026062425e-05
+      },
+      "Инструментал": {
+        "sha256": "9a5a5f2ef0d9e508220c272bcea6ec002691cac8969e31d2631d0f3ac1af76e9",
+        "rms": 0.0493545916423498
+      },
+      "backgroundTones": [
+        {
+          "hz": 253,
+          "amplitude": 0.0700001190961342,
+          "oppositeFrequency": 4.120677380654561e-06
+        },
+        {
+          "hz": 461,
+          "amplitude": 0.06999688352614744,
+          "oppositeFrequency": 5.406405940394141e-06
+        }
+      ]
+    },
+    {
+      "name": "Проверка 48 кГц",
+      "channels": 2,
+      "seconds": 12,
+      "Вокал": {
+        "sha256": "b41d2306689c058ca5ead0f258d2e70927e955096c1e72d9921977b901a71a9b",
+        "rms": 9.652406167393821e-06
+      },
+      "Инструментал": {
+        "sha256": "e4c4a6e078b6c155116961c5c56ac19d5ecf9a68afd6d9dcc1890acf55eec428",
+        "rms": 0.04787241061289468
+      },
+      "backgroundTones": [
+        {
+          "hz": 253,
+          "amplitude": 0.06789439573388796,
+          "oppositeFrequency": 4.290290091442388e-06
+        },
+        {
+          "hz": 461,
+          "amplitude": 0.06789846350690038,
+          "oppositeFrequency": 5.142142343700708e-06
+        }
+      ]
+    }
+  ]
+}

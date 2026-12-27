@@ -1,0 +1,113 @@
+{
+  "frames": 485100,
+  "sampleRate": 44100,
+  "cuts": [
+    [
+      6615,
+      33075
+    ]
+  ],
+  "wav": [
+    {
+      "sumRms": 4.9342175293863336e-08,
+      "sumPeak": 1.4901161193847656e-07,
+      "outsidePeak": 1.341104507446289e-07,
+      "interiorPeak": 0.0,
+      "transitionPeak": 1.0261731680019648e-07
+    },
+    {
+      "sumRms": 4.9389304571443284e-08,
+      "sumPeak": 1.7881393432617188e-07,
+      "outsidePeak": 1.1920928955078125e-07,
+      "interiorPeak": 0.0,
+      "transitionPeak": 1.1815703848672143e-07
+    }
+  ],
+  "separation": [
+    {
+      "toneHz": 253,
+      "toneGainDb": -0.631,
+      "vocalTrackToneDb": -23.074,
+      "pulseGainDb": [
+        -0.23,
+        -0.093,
+        -0.122
+      ],
+      "speechCorrelation": 0.99635827,
+      "speechGainDb": -0.092,
+      "instrumentalResidualVsSpeechDb": -21.378
+    },
+    {
+      "toneHz": 461,
+      "toneGainDb": -0.326,
+      "vocalTrackToneDb": -27.759,
+      "pulseGainDb": [
+        -0.215,
+        -0.103,
+        -0.1
+      ],
+      "speechCorrelation": 0.99702387,
+      "speechGainDb": -0.079,
+      "instrumentalResidualVsSpeechDb": -22.253
+    }
+  ],
+  "mp3": {
+    "vocals": {
+      "delayFrames": [
+        1105,
+        1105,
+        1105
+      ],
+      "correlation": [
+        0.999999698,
+        0.999999697
+      ],
+      "errorDb": [
+        -62.167,
+        -62.161
+      ]
+    },
+    "instrumental": {
+      "delayFrames": [
+        1105,
+        1105,
+        1105
+      ],
+      "correlation": [
+        0.999999893,
+        0.999999905
+      ],
+      "errorDb": [
+        -66.688,
+        -67.073
+      ]
+    },
+    "result": {
+      "delayFrames": [
+        1105,
+        1105,
+        1105
+      ],
+      "correlation": [
+        0.999999678,
+        0.99999968
+      ],
+      "errorDb": [
+        -61.898,
+        -61.908
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "format": "wav",
+      "entries": 2,
+      "identical": true
+    },
+    {
+      "format": "mp3",
+      "entries": 2,
+      "identical": true
+    }
+  ]
+}

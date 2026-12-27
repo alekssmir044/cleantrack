@@ -42,7 +42,7 @@ export function runWorker<R extends {kind:'done'}, E extends {kind:string}>(
 export type InstallProgress = {kind:'progress';done:number;label:string;file:string}
 export function install(signal:AbortSignal, onProgress:(event:InstallProgress)=>void, files?:File[],verify=false) {
   return runWorker<{kind:'done';done:number}, InstallProgress>(
-    new Worker(new URL('./install.worker.ts',import.meta.url),{type:'module',name:'Подготовка моделей'}),
+    new Worker(new URL('./install.worker.ts',import.meta.url),{type:'module',name:'Подготовка Demucs'}),
     {files,verify},signal,onProgress)
 }
 export function saveSource(id:string,file:File,expected:string,signal:AbortSignal,

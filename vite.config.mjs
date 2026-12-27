@@ -3,13 +3,12 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { headers, staticFile, seedFile, runtimeFiles, ortDir } from './scripts/local-files.mjs'
 
-// Transformers imports the WebGPU entry by default. Compile both workers against
-// the same WASM-only JS interface, factory and binary from the pinned package.
+// Keep the worker, JS factory and WASM binary on the same local build.
 export default defineConfig({
   resolve: { alias: [
-    {find:/^onnxruntime-web\/(webgpu|wasm)$/, replacement:join(ortDir,'ort.wasm.min.mjs')}
+    {find:/^onnxruntime-web\/wasm$/, replacement:join(ortDir,'ort.wasm.min.mjs')}
   ] },
-  optimizeDeps:{exclude:['@huggingface/transformers','onnxruntime-web']},
+  optimizeDeps:{exclude:['onnxruntime-web']},
   worker: { format: 'es' },
   server: {
     host:'127.0.0.1', port:5199, strictPort:true, hmr:false, headers,

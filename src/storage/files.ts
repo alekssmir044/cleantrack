@@ -1,3 +1,4 @@
+import type { Format, Layer } from '../audio/render.ts'
 import { spaceError } from '../domain.ts'
 import { HOP } from '../engine/runtime.ts'
 import { releaseSamples } from '../audio/release.ts'
@@ -46,7 +47,8 @@ export async function removeEntry(id:string, path?:string) {
     if (!(error instanceof DOMException && error.name==='NotFoundError')) throw error
   }
 }
-export const exportPath = (revision:number) => `out-${revision}.mp3`
+export const exportPath = (revision:number,layer:Layer,format:Format) => `out-${revision}-${layer}.${format}`
+export const legacyPath = (revision:number) => `out-${revision}.mp3`
 export const vocalPath = (index:number) => `voice-${index}.z`
 
 // Shuffle byte planes before DEFLATE. No float rounding or quantization.

@@ -12,8 +12,8 @@ const port = Number(process.env.PORT || 4173)
 const origin = `http://${address}:${port}`
 // A previous app shell can serve a stale index until its last tab closes.
 // The launcher uses a fresh route on the same origin to retain local projects.
-const entry = origin + '/start'
-const appId = 'editor-v2'
+const entry = origin + '/stems'
+const appId = 'stems-v2'
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Некорректный порт')
 function modified(path) {
   const st = statSync(path,{throwIfNoEntry:false})
@@ -55,7 +55,7 @@ const server=createServer((req,res)=>{
     if (req.headers['sec-fetch-site']==='cross-site' && req.headers['sec-fetch-mode']!=='navigate') return reject(403)
     const url=new URL(req.url,origin)
     if (url.origin !== origin) return reject(403)
-    const path = url.pathname==='/' || url.pathname==='/start' ? '/index.html' : decodeURIComponent(url.pathname)
+    const path = url.pathname==='/' || url.pathname==='/start' || url.pathname==='/stems' ? '/index.html' : decodeURIComponent(url.pathname)
     if (!/^\/[a-zA-Z0-9._/-]+$/.test(path) || path.includes('..') || path.includes('/.')) return reject(404)
     for (const [k,v] of Object.entries(headers)) res.setHeader(k,v)
     res.setHeader('Content-Security-Policy',policy(path))
@@ -83,7 +83,7 @@ server.on('error',async e=>{
     try {
       const current=await fetch(entry,{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(2000)})
       if (current.ok && current.headers.get('x-cleantrack')===appId) {
-        console.log(`Чистый трек уже запущен · ${origin}/`)
+        console.log(`Чистый трек уже запущен · ${entry}`)
         openApp()
         return
       }
@@ -93,6 +93,6 @@ server.on('error',async e=>{
   process.exitCode=1
 })
 server.listen(port,address,()=>{
-  console.log(`Чистый трек · ${origin}/ · остановить Ctrl+C`)
+  console.log(`Чистый трек · ${entry} · остановить Ctrl+C`)
   openApp()
 })

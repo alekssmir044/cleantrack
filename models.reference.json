@@ -1,5 +1,4 @@
 {
-  "purpose": "Candidate assets for a browser smoke test. Hub metadata only. Verify against pinned files and actual runtime requests before release.",
   "units": "decimal MB, rounded, weights only",
   "defaultTrial": "quality",
   "models": [
@@ -13,64 +12,7 @@
           "approxMB": 166,
           "sha256": "0cbe651f535415c9d26a7bb614f7d322dd5a080fa0298f2e50f478030a994dce",
           "profiles": [
-            "quality",
-            "compact",
-            "gpu-trial"
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "onnx-community/whisper-small_timestamped",
-      "revision": "65caa70f294b46e1c33ff820aae6b16d048ab818",
-      "root": "https://huggingface.co/onnx-community/whisper-small_timestamped/resolve/65caa70f294b46e1c33ff820aae6b16d048ab818/",
-      "configs": [
-        "config.json",
-        "preprocessor_config.json",
-        "tokenizer.json",
-        "tokenizer_config.json",
-        "generation_config.json"
-      ],
-      "files": [
-        {
-          "path": "onnx/encoder_model.onnx",
-          "approxMB": 353,
-          "sha256": "c0908c1ef2326f5487d1f77e56c6925f910ae56c87fa269ed885682ac851e588",
-          "profiles": [
             "quality"
-          ]
-        },
-        {
-          "path": "onnx/decoder_model_merged_quantized.onnx",
-          "approxMB": 157,
-          "sha256": "c831996a6d5a535cf17447b0d7ecc36da6b72696e6fb906852ba6136b9199abb",
-          "profiles": [
-            "quality",
-            "compact"
-          ]
-        },
-        {
-          "path": "onnx/encoder_model_quantized.onnx",
-          "approxMB": 92.2,
-          "sha256": "9f5635b596e6084045c7426ca6f6f99db8ce606ea895397c3b4a3c0aa3f9b070",
-          "profiles": [
-            "compact"
-          ]
-        },
-        {
-          "path": "onnx/encoder_model_fp16.onnx",
-          "approxMB": 176,
-          "sha256": "ce444cbfbc96f079c861f696633d44ba4b48190916a078ddc5f56fce3d4509f9",
-          "profiles": [
-            "gpu-trial"
-          ]
-        },
-        {
-          "path": "onnx/decoder_model_merged_fp16.onnx",
-          "approxMB": 309,
-          "sha256": "3b11ba48eb5e13577a3ebbf5c3fc710037b06cbaad25584d6d7a77381b6139e2",
-          "profiles": [
-            "gpu-trial"
           ]
         }
       ]

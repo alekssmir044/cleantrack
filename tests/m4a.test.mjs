@@ -4,7 +4,7 @@ import { inspectM4a } from '../src/audio/m4a.ts'
 import { decodeAlac } from '../src/audio/alac.ts'
 import { validateInput } from '../src/audio/decode.ts'
 import { audioSuffix } from '../src/audio/formats.ts'
-import { cleanNames } from '../src/report.ts'
+import { audioName, uniqueBases } from '../src/report.ts'
 
 // Generate tiny non-musical raw packets in memory. No fixture, encoder,
 // browser or external library is needed for npm test.
@@ -44,7 +44,11 @@ function m4a({codec='alac',stereo=false,video=false,badOffset=false,trim=false,c
 test('Accept input suffixes without mistaking plain MP4 video, M4P or fake filenames for audio',()=>{
   for(const name of ['Имя.M4A','запись.mp3','name.FLAC','x.m4a']) assert.ok(audioSuffix.test(name))
   for(const name of ['x.mp4','x.m4p','a.m4a.txt','x.aac','x.m4a/'])assert.ok(!audioSuffix.test(name))
-  assert.deepEqual(cleanNames(['Микс.M4A','Микс.flac','Микс.mp3']),['Микс — clean.mp3','Микс (2) — clean.mp3','Микс (3) — clean.mp3'])
+  const names=uniqueBases(['Микс.M4A','Микс.flac','Микс.mp3'])
+  assert.deepEqual(names,['Микс','Микс (2)','Микс (3)'])
+  assert.equal(audioName(names[0],'vocals','wav'),'Микс — Вокал.wav')
+  assert.equal(audioName(names[1],'instrumental','mp3'),'Микс (2) — Инструментал.mp3')
+  assert.equal(audioName(names[2],'result','wav'),'Микс (3) — С правками.wav')
   assert.throws(()=>validateInput(m4a(),'test.flac'))
   assert.throws(()=>validateInput(new Uint8Array([0,5,4]),'test.m4a'),/M4A/)
 })

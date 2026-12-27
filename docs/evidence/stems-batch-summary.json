@@ -1,0 +1,56 @@
+{
+  "jobs": 102,
+  "ready": 100,
+  "reused": 96,
+  "errors": [
+    "Чтение аудио — Повреждён или не полностью скачан файл M4A. Проверьте исходник.",
+    "Файл пуст. Выберите другой MP3, FLAC или M4A."
+  ],
+  "samples": [
+    {
+      "name": "Дубль.mp3",
+      "channels": 1,
+      "frames": 88200,
+      "timings": {
+        "copy": 76,
+        "decode": 125,
+        "demucsInit": 12884,
+        "demucs": 22188
+      }
+    },
+    {
+      "name": "Дубль.M4A",
+      "channels": 2,
+      "frames": 176400,
+      "timings": {
+        "copy": 30,
+        "decode": 317,
+        "demucsInit": 13173,
+        "demucs": 20124
+      }
+    },
+    {
+      "name": "Стерео.flac",
+      "channels": 2,
+      "frames": 529200,
+      "timings": {
+        "copy": 26,
+        "decode": 201,
+        "demucsInit": 13205,
+        "demucs": 49618
+      }
+    },
+    {
+      "name": "Проверка 48 кГц.mp3",
+      "channels": 2,
+      "frames": 529200,
+      "timings": {
+        "copy": 25,
+        "decode": 684,
+        "demucsInit": 10282,
+        "demucs": 45908
+      }
+    }
+  ],
+  "workers": 4
+}

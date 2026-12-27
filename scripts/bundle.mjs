@@ -7,8 +7,8 @@ import {Writable} from 'node:stream'
 import {extname} from 'node:path'
 
 const files=['.gitignore','.npmrc','index.html','package.json','package-lock.json','tsconfig.json','vite.config.mjs',
-  'models.reference.json','MODELS.md','README.md','QA.md','Чистый трек.command',
-  'qa/README.md','qa/lexicon-cases.json','qa/timeline-cases.json','qa/check-export.py','qa/window-reference.mjs']
+  'models.reference.json','MODELS.md','README.md','QA.md','Чистый трек.command','render.yaml',
+  'qa/timeline-cases.json','qa/check-export.py','qa/window-reference.mjs']
 const allowed=new Set('.html .js .mjs .ts .css .json .txt .svg .woff2 .md .wasm .py .png'.split(' '))
 async function list(dir) {
   for(const entry of await readdir(dir,{withFileTypes:true})) {

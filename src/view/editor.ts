@@ -1,31 +1,21 @@
 import { releaseSound } from '../audio/release.ts'
 import { Player } from '../audio/player.ts'
-import { planEdits, toFrame, type Sound } from '../audio/render.ts'
+import { editedFrames, layers, planEdits, toFrame, type Sound } from '../audio/render.ts'
 import { SR } from '../engine/runtime.ts'
-import { canExport, cached, errorText, methods, pending, type Mark, type Method, type Track } from '../domain.ts'
-import { counts, plural, seconds, time } from '../report.ts'
+import { canExport, errorText, type Mark, type Track } from '../domain.ts'
+import { layerNames, seconds, time } from '../report.ts'
 import { save } from '../storage/db.ts'
-import { EditSession, typedBounds } from '../words/edits.ts'
+import { EditSession, typedBounds } from '../edits.ts'
 import type { Workspace } from '../workspace.ts'
 import { button, find, html, icon, paint, tool } from './ui.ts'
-import type { Dialogs } from './dialogs.ts'
+import { formatPicker } from './library.ts'
 import { Wave, waveMarkup } from './wave.ts'
 
-const decisions={cut:'Убираем',keep:'Оставлено',pending:'Проверить'}
-const markIcon={cut:'cut',keep:'check',pending:'alert'} as const
-const markColor={cut:'fail',keep:'success',pending:'warn'}
-
-function title(t:Track,m:Mark) {
-  return m.word!=null?t.words[m.word]?.text||'Слово':m.source==='activity'?'Возможный пропуск':'Выделение'
-}
-function label(m:Mark) {
-  return `<span class="decision ${markColor[m.decision]}">${icon(markIcon[m.decision],14)}${decisions[m.decision]}</span>`
-}
 function boundaries(key:'start'|'end',mark:Mark,length:number) {
   const name=key==='start'?'Начало':'Конец'
   return `<div class="bounds"><label for="${key}">${name}, с</label>
     <div>${tool('earlier-'+key,name+' на 10 мс раньше','minus')}
-    <input id="${key}" name="${key}" type="number" step="0.001" min="0" max="${(length/SR).toFixed(3)}" inputmode="decimal" aria-describedby="range-description" value="${(mark[key]/SR).toFixed(3)}">
+    <input id="${key}" name="${key}" type="number" step="0.001" min="0" max="${(length/SR).toFixed(3)}" inputmode="decimal" autocomplete="off" aria-describedby="range-description" value="${(mark[key]/SR).toFixed(3)}">
     ${tool('later-'+key,name+' на 10 мс позже','plus')}</div></div>`
 }
 
@@ -36,72 +26,72 @@ export class Editor {
   player:Player
   private host:HTMLElement
   private ws:Workspace
-  private dialogs:Dialogs
   private wave:Wave
   private raf=0
-  private word=-1
   private saving=0
   private disposed=false
   private issue=''
-  private isolated=false
   private invalidBounds=false
   private lastFrame=-1
   private lastMarks?:Mark[]
-  private viewportWord?:HTMLElement
 
-  constructor(host:HTMLElement,t:Track,sound:Sound,peaks:Int16Array,ws:Workspace,dialogs:Dialogs) {
+  constructor(host:HTMLElement,t:Track,sound:Sound,ws:Workspace) {
     this.host=host
+    find('#toast').classList.remove('visible')
     this.ws=ws
-    this.dialogs=dialogs
     this.track=t
     this.sound=sound
-    this.player=new Player(sound)
+    this.player=new Player(sound,t.marks.length?'result':'original')
     this.session=new EditSession(t)
     this.host.innerHTML=`<article class="editor" data-track="${t.id}">
       <div class="editor-heading">
         <a class="btn icon-btn" href="#queue" title="К очереди" aria-label="К очереди">${icon('back')}</a>
         <div class="editor-name"><h1 title="${html(t.name)}">${html(t.name)}</h1>
-          <div class="track-meta"><span>${time(t.frames,2)}</span><span>${t.channels===2?'Стерео':'Моно'}</span><span id="save-state" role="status">Сохранено</span></div>
+          <div class="track-meta"><span>${time(t.frames,2)}</span><span>${t.channels===2?'Стерео':'Моно'}</span><span>44,1 кГц</span><span id="save-state" role="status">Сохранено</span></div>
         </div>
         <div class="editor-actions">
           ${tool('undo','Отменить правку','undo')}${tool('redo','Вернуть правку','redo')}
-          ${tool('report','Отчёт по треку','report')}
-          ${button('download','Скачать MP3','primary','download',!canExport(t))}
+          ${formatPicker(ws)}
+          ${button('zip','Обе дорожки · ZIP','secondary','zip')}
         </div>
       </div>
       <div id="editor-notice"></div>
       <div class="panel transport">
-        ${waveMarkup}
+        <div class="timeline">
+          <div class="lane-controls">
+            ${(['vocals','instrumental'] as const).map((layer,i)=>`<div class="lane ${layer}">
+              <span>${layerNames[layer]}</span>
+              ${button(layer+'-download','Скачать','text-btn','download',false,`aria-label="Скачать ${i?'инструментал':'вокал'}"`)}
+            </div>`).join('')}
+          </div>
+          <div class="wave-area">${waveMarkup}</div>
+        </div>
         <div class="playbar">
           <div class="play-actions">${button('play','','primary play-button','play',false,'aria-label="Воспроизвести"')}
-            <span class="player-time"><output id="current-time">00:00,00</output> / ${time(t.frames,2)}</span></div>
-          <div class="segmented" role="group" aria-label="Версия звука">
-            ${button('original','Оригинал','',undefined,false,'aria-pressed="false" title="Клавиша A"')}
-            ${button('result','Результат','',undefined,false,'aria-pressed="true" title="Клавиша B"')}
+            <span class="player-time"><output id="current-time" aria-live="off">00:00,00</output> / ${time(t.frames,2)}</span></div>
+          <div class="segmented" role="group" aria-label="Слушать">
+            ${layers.map((layer,i)=>button(layer,layerNames[layer],'',undefined,false,`aria-pressed="false" title="Слушать · клавиша ${i+1}"`)).join('')}
           </div>
-          ${button('new-mark','Выделить','secondary','plus',false,'title="Выделить фрагмент у курсора"')}
+          ${button('new-mark','Выделить','secondary','plus',false,'title="Выделить полсекунды у курсора"')}
         </div>
       </div>
       <div class="workbench">
-        <section class="panel marks" aria-label="Отметки">
+        <section class="panel marks" aria-label="Ручные правки">
           <div id="marks-heading"></div><div id="mark-list"></div>
         </section>
         <section class="panel inspect" aria-label="Правка фрагмента" id="inspector"></section>
       </div>
-      <section class="transcript panel" aria-label="Расшифровка">
-        <div class="transcript-heading"><h2>Расшифровка</h2>
-          <div class="button-line">${button('dictionary','Мой словарь','text-btn','dictionary')}
-          ${button('refilter','Применить фильтр','small secondary','refresh',!t.analyzed || !t.words.length)}</div></div>
-        <div id="words"></div>
-      </section>
       <div class="editor-summary" id="summary"></div>
     </article>`
-    this.wave=new Wave(host,t,peaks)
+    this.wave=new Wave(host,t,sound)
     this.wave.seek=at=>this.player.seek(at)
     this.wave.select=id=>{this.session.select(id);this.refresh()}
     this.wave.commit=(pair,isNew)=>{
-      if (isNew) this.session.newSelection(pair)
-      else this.session.update(pair)
+      if (isNew) {
+        this.player.pause()
+        this.session.newSelection(pair)
+        this.player.seek(pair.start)
+      } else this.session.update(pair)
       this.refresh()
     }
     this.wave.reflect=area=>{
@@ -112,11 +102,6 @@ export class Editor {
     }
     this.player.onError=e=>ws.notice(errorText(e),true)
     this.session.onCommit=()=>this.persist()
-    this.session.onRemember=word=>void this.remember(word)
-    const first=this.session.current
-    // The lead-in may already fall inside another word. Bind the
-    // transport only after the transcript buttons exist.
-    if (first) this.player.seek(Math.max(0,first.start-toFrame(1.5)))
     this.refresh(true)
     this.player.onChange=()=>this.updatePlayer()
     this.updatePlayer()
@@ -147,43 +132,19 @@ export class Editor {
       }
     })
   }
-  private async remember(word:string) {
-    if (this.ws.rules.custom.includes(word) || this.dialogs.root.open) return
-    this.player.pause()
-    const result=await this.dialogs.choose('Запомнить слово?',`<p>Вы дважды выбрали «Убрать» для слова «${html(word)}». Добавить его в словарь для следующих треков?</p>`,
-      [{id:'remember',label:'Добавить в словарь',style:'primary'}])
-    if (result==='remember') {
-      try {
-        await this.ws.configure({...this.ws.rules,custom:[...this.ws.rules.custom,word]})
-        this.ws.notice('Слово добавлено. Предыдущие треки не изменились.')
-      } catch (e) { this.ws.notice(errorText(e),true) }
-    }
-  }
-  private showNotice() {
-    const t=this.track
-    const contents=[]
-    if (!t.analyzed) contents.push(`<p class="fail">Анализ не завершён. Разметка предварительная. Экспорт станет доступен после обработки. ${html(t.error)}</p>`)
-    if (this.issue) contents.push(`<p class="fail">${html(this.issue)} ${button('save-again','Повторить сохранение','text-btn')}</p>`)
-    if (!t.checked) for (const issue of t.issues) contents.push(`<p class="warn">${html(issue)}</p>`)
-    if (t.exported && !cached(t)) contents.push('<p>После правки прошлый MP3 устарел. При экспорте запишем новый.</p>')
-    paint(find('#editor-notice',this.host),contents.join(''))
-  }
   private markList() {
     const t=this.track, m=this.session
-    const n=pending(t)
-    if (this.isolated && !n) this.isolated=false
-    const heading=`<h2>Отметки <span>${t.marks.length}</span></h2>
-      ${n?button('pending-only',`Спорные · ${n}`,'text-btn',undefined,false,`aria-pressed="${this.isolated}"`):''}`
-    paint(find('#marks-heading',this.host),heading)
-    const list=this.isolated?t.marks.filter(item=>item.decision==='pending'):t.marks
-    const items=list.map(mark=>`<button data-action="mark" data-id="${mark.id}" class="mark-row"
+    paint(find('#marks-heading',this.host),`<h2>Правки <span>${t.marks.length}</span></h2>
+      ${t.marks.length>1?button('next','Следующая','text-btn','forward'):''}`)
+    const items=t.marks.map((mark,i)=>`<button data-action="mark" data-id="${mark.id}" class="mark-row"
       aria-pressed="${!m.draft && m.selected===mark.id}">
-        <span class="mark-time">${mark.untimed?'Нет времени':time(mark.start,2)}</span>
-        <span class="mark-title">${html(title(t,mark))}</span>${label(mark)}
+        <span class="ordinal">${String(i+1).padStart(2,'0')}</span>
+        <span class="mark-time">${time(mark.start,3)} – ${time(mark.end,3)}</span>
+        <span class="mark-length">${seconds(mark.end-mark.start)} с</span>
       </button>`).join('')
     const box=find('#mark-list',this.host)
     const scroll=box.scrollTop
-    paint(box,items||'<p class="nothing">Отметок пока нет. Выделите фрагмент на волне или выберите слово в тексте.</p>')
+    paint(box,items||'<p class="nothing">Пока весь вокал на месте. Здесь появятся фрагменты, в которых вы его убрали.</p>')
     box.scrollTop=scroll
     const current=box.querySelector<HTMLElement>('[aria-pressed=true]')
     if (current) ensureVisible(current,box)
@@ -192,63 +153,33 @@ export class Editor {
     const t=this.track, session=this.session, m=session.current
     const box=find('#inspector',this.host)
     if (!m) {
-      paint(box,`<div class="no-selection">${icon('cut',28)}<h2>Ручная правка</h2>
-        <p>Поставьте курсор в нужное место и нажмите «Выделить». Можно также потянуть по волне.</p>
-        ${button('new-mark','Выделить фрагмент','secondary','plus')}</div>`)
+      paint(box,`<div class="no-selection">${icon('cut',25)}<h2>Убрать часть вокала</h2>
+        <p>Потяните мышью по волне или нажмите «Выделить» у нужного места. Затем уточните границы и нажмите «Убрать вокал». Инструментал продолжит звучать.</p>
+      </div>`)
       return
     }
-    const symbol=session.draft?'Новое выделение':decisions[m.decision]
-    const allowRemove=session.draft||m.source==='selection'
     paint(box,`<div class="inspect-title">
-      <div><h2>${html(title(t,m))}</h2><p id="range-description" aria-live="polite">${m.untimed?'Времени слова нет. Уточните границы на слух.':html(m.reason)+' · '+seconds(m.end-m.start)+' с'}</p></div>
-      <div class="decision-tools"><span class="decision ${markColor[m.decision]}">${symbol}</span>
-      ${allowRemove?tool('discard',session.draft?'Снять выделение':'Удалить выделение',session.draft?'close':'trash'):''}</div></div>
-      <div class="parameters">${boundaries('start',m,t.frames)}${boundaries('end',m,t.frames)}
-      <label class="method">Способ<select name="method" id="method">
-        ${Object.entries(methods).map(([id,name])=>`<option value="${id}" ${m.method===id?'selected':''}>${name}</option>`).join('')}
-      </select></label></div>
+      <div><h2>${session.draft?'Выделенный фрагмент':'Вокал убран'}</h2><p id="range-description" aria-live="polite">${seconds(m.end-m.start)} с</p></div>
+      ${tool('deselect','Снять выделение','close')}</div>
+      <div class="parameters">${boundaries('start',m,t.frames)}${boundaries('end',m,t.frames)}</div>
       <div class="decision-bar">
-        ${button('context','С контекстом','secondary','headphones',false,'title="По 1,5 секунды до и после отметки"')}
-        <div>${button('cut','Убрать','remove-action','cut',!!m.untimed,`aria-pressed="${m.decision==='cut'}"`)}
-        ${button('keep','Оставить','keep-action','check',false,`aria-pressed="${m.decision==='keep'}"`)}
-        ${button('next','Следующее','secondary','forward',!t.marks.length)}
-        </div>
+        ${button('context','С контекстом','secondary','headphones',false,'title="Послушать с запасом 1,5 секунды по краям"')}
+        ${session.draft?button('cut','Убрать вокал','primary','cut'):button('discard','Вернуть вокал','secondary','undo')}
       </div>`)
   }
-  private transcript() {
-    const t=this.track, block=find('#words',this.host)
-    if (!t.words.length) {
-      paint(block,`<p>${html(t.transcript||'Нет распознанных слов. Используйте ручное выделение на волне.')}</p>`)
-      return
-    }
-    const map=new Map(t.marks.map(m=>[m.word,m.decision]))
-    const index=this.session.current?.word
-    const scroll=block.scrollTop
-    paint(block,t.words.map((word,i)=>{
-      const state=map.get(i)
-      const title=[word.start!=null?time(word.start,2):'',word.issue,state?decisions[state]:''].filter(Boolean).join(' · ')
-      return `<button data-action="word" data-word="${i}" id="word-${i}" class="word ${state??''} ${index===i?'selected':''} ${word.issue?'unclear':''}"
-        title="${html(title)}" aria-label="${html(word.text+' '+title)}">${html(word.text)}</button>`
-    }).join(' '))
-    block.scrollTop=scroll
-    this.word=-1
-    this.viewportWord=undefined
-    const selected=block.querySelector<HTMLElement>('.selected')
-    if (selected) ensureVisible(selected,block)
-  }
   summary() {
-    const t=this.track, c=counts(t)
-    find<HTMLButtonElement>('[data-action="download"]',this.host).disabled=!canExport(t) || !!this.ws.busy || this.invalidBounds
-    this.showNotice()
-    if (!t.analyzed) {
-      const part=t.partCount?`Распознавание · ${t.parts.length} из ${t.partCount}`:'Распознавание не завершено'
-      paint(find('#summary',this.host),`<p>${part}. Ручные решения сохранятся.</p>
-        <a class="btn secondary" href="${t.queued?'#queue':'#history'}">${t.queued?'Вернуться к обработке':'Вернуться в историю'}</a>`)
-      return
-    }
-    paint(find('#summary',this.host),`<p>${plural(c.applied,'правка','правки','правок')} на ${seconds(c.frames)} с. ${c.pending?`Ждут решения — ${c.pending}.`:'Спорных отметок нет.'}</p>
-      ${t.checked?`<span class="success">${icon('done')} Проверено вручную</span>`:
-        button('finish','Завершить проверку','secondary','done',c.pending>0 || !t.analyzed || this.session.draft || this.invalidBounds)}`)
+    const t=this.track
+    const n=editedFrames(planEdits(t.marks,t.frames))
+    const disabled=!canExport(t)||!!this.ws.busy
+    paint(find('#editor-notice',this.host),this.issue?`<p class="fail">${html(this.issue)} ${button('save-again','Повторить сохранение','text-btn')}</p>`:'')
+    for (const el of this.host.querySelectorAll<HTMLButtonElement>('.lane button, [data-action=zip]')) el.disabled=disabled
+    find<HTMLButtonElement>('[data-action="result"]',this.host).disabled=!n
+    const summary=find('#summary',this.host)
+    summary.hidden=!n
+    if (!n) {summary.replaceChildren();return}
+    const message=this.session.draft?'Примените или снимите новое выделение перед скачиванием.':
+      `Вокал убран на ${seconds(n)} с. Полные дорожки сохранены без изменений.`
+    paint(summary,`<p>${message}</p>${button('result-download','Скачать с правками','primary','download',disabled || this.invalidBounds || this.session.draft)}`)
   }
   private refresh(focus=false,boundsOnly=false) {
     this.invalidBounds=false
@@ -256,17 +187,14 @@ export class Editor {
     this.markList()
     const m=this.session.current
     if (boundsOnly && m) {
-      find('.inspect-title p',this.host).textContent=m.untimed?'Времени слова нет. Уточните границы на слух.':m.reason+' · '+seconds(m.end-m.start)+' с'
-      find<HTMLButtonElement>('[data-action="cut"]',this.host).disabled=!!m.untimed
-      for (const side of ['start','end'] as const) {
-        find<HTMLInputElement>('#'+side,this.host).value=(m[side]/SR).toFixed(3)
-      }
+      find('.inspect-title p',this.host).textContent=seconds(m.end-m.start)+' с'
+      for (const side of ['start','end'] as const) find<HTMLInputElement>('#'+side,this.host).value=(m[side]/SR).toFixed(3)
     } else this.inspector()
-    this.transcript()
-    this.wave.setCurrent(this.session.current,focus)
+    this.wave.setCurrent(m,focus)
     if (this.lastMarks!==this.track.marks) {
       this.lastMarks=this.track.marks
       this.player.setEdits(planEdits(this.track.marks,this.track.frames))
+      if (this.player.layer==='result' && !this.track.marks.length) this.player.listen('original')
     }
     find<HTMLButtonElement>('[data-action="undo"]',this.host).disabled=!this.session.canUndo
     find<HTMLButtonElement>('[data-action="redo"]',this.host).disabled=!this.session.canRedo
@@ -279,16 +207,6 @@ export class Editor {
     if (at!==this.lastFrame) {
       find('#current-time',this.host).textContent=time(at,2)
       this.wave.setPosition(at,this.player.playing)
-      const index=this.track.words.findIndex(w=>w.start!=null && w.end!=null && w.start<=at && w.end>at)
-      if (index!==this.word) {
-        this.viewportWord?.classList.remove('speaking')
-        this.word=index
-        if (index>=0) {
-          this.viewportWord=find('#word-'+index,this.host)
-          this.viewportWord.classList.add('speaking')
-          if (this.player.playing) ensureVisible(this.viewportWord,find('#words',this.host))
-        }
-      }
       this.lastFrame=at
     }
     if (this.player.playing) this.raf=requestAnimationFrame(this.tick)
@@ -298,8 +216,7 @@ export class Editor {
     const play=find('[data-action="play"]',this.host)
     play.innerHTML=icon(p.playing?'pause':'play',19)
     play.setAttribute('aria-label',p.playing?'Пауза':'Воспроизвести')
-    find('[data-action="original"]',this.host).setAttribute('aria-pressed',String(!p.result))
-    find('[data-action="result"]',this.host).setAttribute('aria-pressed',String(p.result))
+    for (const layer of layers) find(`[data-action="${layer}"]`,this.host).setAttribute('aria-pressed',String(p.layer===layer))
     this.tick()
   }
   private focusCurrent() {
@@ -308,36 +225,16 @@ export class Editor {
     if (m) this.player.seek(m.start)
     this.refresh(true)
   }
-  reviewRemaining() {
-    const first=this.track.marks.find(m=>m.decision==='pending')
-    if (first) {
-      this.session.select(first.id)
-      this.focusCurrent()
-      find<HTMLElement>('[data-action="context"]',this.host).focus()
-    } else {
-      // The warning can refer to an empty transcript with no flags.
-      this.player.seek(0)
-      find<HTMLElement>('#wave',this.host).focus()
-    }
-  }
   async action(action:string,el?:HTMLElement) {
     const m=this.session.current
     const s=this.session, p=this.player
     switch (action) {
       case 'play': if (p.playing) p.pause();else await p.play();return
-      case 'original': p.listen(false);return
-      case 'result': p.listen(true);return
-      case 'context': if (m) await p.play(Math.max(0,m.start-toFrame(1.5)),m.end+toFrame(1.5));return
-      case 'mark': s.select(el!.dataset.id); this.focusCurrent();return
-      case 'word': {
-        const i=Number(el!.dataset.word)
-        s.selectWord(i)
-        this.focusCurrent()
-        const word=this.track.words[i]
-        if (word.start!=null) p.seek(word.start)
-        else this.ws.notice('Нет точного времени. Укажите начало и конец вручную.',true)
+      case 'vocals': case 'instrumental': case 'original': case 'result':
+        if (action!=='result' || this.track.marks.length) p.listen(action)
         return
-      }
+      case 'context': if (m && !this.invalidBounds) await p.play(Math.max(0,m.start-toFrame(1.5)),m.end+toFrame(1.5));return
+      case 'mark': s.select(el!.dataset.id); this.focusCurrent();return
       case 'new-mark': {
         const start=Math.min(p.frame,Math.max(0,this.track.frames-toFrame(.5)))
         s.newSelection({start,end:start+toFrame(.5)})
@@ -347,26 +244,25 @@ export class Editor {
       case 'zoom-in': this.wave.zoom(.5);return
       case 'zoom-out': this.wave.zoom(2);return
       case 'fit': this.wave.zoom(Infinity);return
-      case 'undo': s.undo(); break
-      case 'redo': s.redo();break
-      case 'pending-only': this.isolated=!this.isolated;this.markList();return
-      case 'cut': case 'keep': s.update({decision:action});break
-      case 'discard': s.discardSelection();break
-      case 'next':
-        if (!s.next(this.isolated)) {this.ws.notice('Других отметок нет.');return}
-        this.focusCurrent()
-        return
-      case 'finish': s.finishReview();break
-      case 'save-again': this.persist();return
-      case 'refilter': {
-        const choice=await this.dialogs.choose('Применить текущий фильтр?',
-          '<p>Заново проверим сохранённую расшифровку по вашим настройкам и словарю. Ручные решения останутся. Распознавание не запустится.</p>',
-          [{id:'filter',label:'Применить фильтр',style:'primary'}])
-        if (!choice) return
-        s.refilter(this.ws.rules)
-        this.ws.notice('Фильтр применён. Ручные решения сохранены.')
+      case 'undo': {
+        const previous=s.draft
+        s.undo()
+        if (!previous && this.track.marks.length) p.listen('result')
         break
       }
+      case 'redo':
+        s.redo()
+        if (this.track.marks.length) p.listen('result')
+        break
+      case 'cut':
+        if (!s.draft || this.invalidBounds) return
+        s.apply()
+        p.listen('result')
+        break
+      case 'discard': s.discardSelection();break
+      case 'deselect': s.select();break
+      case 'next': s.next();this.focusCurrent();return
+      case 'save-again': this.persist();return
       default: {
         const parts=/^(earlier|later)-(start|end)$/.exec(action)
         if (!m || !parts) return
@@ -375,20 +271,20 @@ export class Editor {
         return
       }
     }
-    this.refresh(['undo','redo','refilter'].includes(action))
+    this.refresh(['undo','redo'].includes(action))
   }
   private changeBound(side:'start'|'end',value:number) {
     const m=this.session.current
     if (!m) return
     if (!Number.isFinite(value) || value<0 || value>this.track.frames+SR*.0005 ||
-        (side==='start'?value>=m.end:value<=m.start)) {
-      this.ws.notice('Начало должно быть раньше конца, обе границы — внутри трека.',true)
+        (side==='start'?m.end-value:value-m.start)<Math.min(toFrame(.015),this.track.frames)) {
+      this.ws.notice('Укажите границы внутри трека. Минимальный интервал — 15 мс.',true)
       const input=find<HTMLInputElement>('#'+side,this.host)
       input.value=(m[side]/SR).toFixed(3)
       return
     }
     if (m[side]===value) return
-    this.session.update({[side]:value})
+    this.session.update({[side]:Math.min(value,this.track.frames)})
     // Preserve the actual inputs while a blur caused by a mouse click
     // commits the number. Replacing the next target would eat that click.
     this.refresh(true,true)
@@ -406,11 +302,11 @@ export class Editor {
       for (const field of [a,b]) field.setAttribute('aria-invalid',String(!pair))
       const label=find('#range-description',this.host)
       label.classList.toggle('fail',!pair)
-      label.textContent=pair?m.reason+' · '+seconds(pair.end-pair.start)+' с':
+      label.textContent=pair?seconds(pair.end-pair.start)+' с':
         'Укажите границы внутри трека. Минимум 15 мс. Esc — сбросить.'
       for (const el of this.host.querySelectorAll<HTMLButtonElement|HTMLSelectElement>(
-        '#method, .bounds button, [data-action=context], [data-action=cut], [data-action=keep]')) {
-        el.disabled=!pair || (el.dataset.action==='cut' && !!m.untimed && pair.start===m.start && pair.end===m.end)
+        '.bounds button, [data-action=context], [data-action=cut], [data-action=discard]')) {
+        el.disabled=!pair
       }
       this.summary()
     }
@@ -418,8 +314,7 @@ export class Editor {
     this.session.update(pair)
     this.refresh(true,true)
   }
-  change(el:HTMLInputElement|HTMLSelectElement) {
-    if (el.id==='method') {this.session.update({method:el.value as Method});this.refresh()}
+  change(el:HTMLInputElement) {
     if (el.id==='start' || el.id==='end') this.editBounds(true)
   }
   key(e:KeyboardEvent) {
@@ -439,7 +334,10 @@ export class Editor {
     if (e.metaKey || e.ctrlKey) {
       if (e.code==='KeyZ') action=e.shiftKey?'redo':'undo'
       else if (e.code==='KeyY') action='redo'
-    } else if (e.code==='KeyA') action='original'
+    } else if (e.code==='Space' && !(e.target instanceof HTMLButtonElement)) action='play'
+    else if (e.code==='Escape') action='deselect'
+    else if (/^Digit[1-4]$/.test(e.code)) action=layers[+e.code.at(-1)!-1]
+    else if (e.code==='KeyA') action='original'
     else if (e.code==='KeyB') action='result'
     else if (e.code==='KeyN') action='next'
     if (action) {e.preventDefault();void this.action(action).catch(this.player.onError)}

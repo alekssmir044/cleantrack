@@ -1,5 +1,5 @@
 import { PEAK_STRIDE } from '../audio/decode.ts'
-import { clamp, toFrame } from '../audio/render.ts'
+import { clamp, toFrame, type Sound } from '../audio/render.ts'
 import { SR } from '../engine/runtime.ts'
 import type { Interval, Mark, Track } from '../domain.ts'
 import { time } from '../report.ts'
@@ -18,12 +18,35 @@ export const waveMarkup=`<div class="scope">
       <span id="overview-viewport" aria-hidden="true"></span>
       <input type="range" min="0" max="1" step="1" value="0" id="pan" aria-label="Прокрутить волну">
     </div>
+    <span id="export-state" role="status"></span>
     <span id="wave-guide">Потяните по волне, чтобы выделить фрагмент</span>
   </div>`
 
 type Side='start'|'end'
 interface Drag {side?:Side; x:number; at:number; original?:Mark; pointer:number; changed:boolean}
-const colors={cut:'#b63e65',pending:'#a4650c',keep:'#555477'}
+const cut='#933152', draft='#986008'
+const voices='#b24d6c', backing='#286b80'
+
+// The backing is derived on the fly. No third song-sized PCM buffer.
+function extrema(sound:Sound, start:number, end:number) {
+  let lo=0, hi=0, low=0, high=0
+  for (let ch=0;ch<sound.original.length;ch++) {
+    const mix=sound.original[ch]!, v=sound.vocal[ch]!
+    for (let i=start;i<end;i++) {
+      const a=v[i], b=mix[i]-a
+      lo=Math.min(lo,a);hi=Math.max(hi,a)
+      low=Math.min(low,b);high=Math.max(high,b)
+    }
+  }
+  return [lo,hi,low,high]
+}
+export function stemPeaks(sound:Sound) {
+  const size=sound.original[0].length
+  const peaks=new Float32Array(4*Math.ceil(size/PEAK_STRIDE))
+  for(let i=0;i<size;i+=PEAK_STRIDE)
+    peaks.set(extrema(sound,i,Math.min(i+PEAK_STRIDE,size)),4*i/PEAK_STRIDE)
+  return peaks
+}
 
 export class Wave {
   private host:HTMLElement
@@ -38,7 +61,8 @@ export class Wave {
   private miniMarks?:Mark[]
   private observer:ResizeObserver
   private track:Track
-  private peaks:Int16Array
+  private peaks:Float32Array
+  private sound:Sound
   private start=0
   private span:number
   private position=0
@@ -52,10 +76,11 @@ export class Wave {
   commit:(area:Interval,isNew:boolean)=>void=()=>{}
   reflect:(area:Interval)=>void=()=>{}
 
-  constructor(host:HTMLElement, track:Track, peaks:Int16Array) {
+  constructor(host:HTMLElement, track:Track, sound:Sound) {
     this.host=host
     this.track=track
-    this.peaks=peaks
+    this.sound=sound
+    this.peaks=stemPeaks(sound)
     this.span=track.frames
     this.canvas=find('#wave',host)
     this.cursor=find('#playhead',host)
@@ -160,7 +185,7 @@ export class Wave {
   }
   setCurrent(mark:Mark|undefined,focus=false) {
     this.current=mark
-    if (mark && focus && (this.x(mark.start)<4 || this.x(mark.end)>this.width-4 || this.x(mark.end)-this.x(mark.start)<36)) {
+    if (mark && focus && (this.x(mark.start)<0 || this.x(mark.end)>this.width || this.x(mark.end)-this.x(mark.start)<28)) {
       this.span=Math.min(this.track.frames,Math.max(toFrame(6),Math.round(4*(mark.end-mark.start))))
       this.center((mark.start+mark.end)/2)
     }
@@ -189,6 +214,7 @@ export class Wave {
     this.canvas.setAttribute('aria-valuetext',time(at,2))
     this.canvas.setAttribute('aria-valuemax',(this.track.frames/SR).toFixed(2))
   }
+  private get color() {return this.current && this.track.marks.includes(this.current)?cut:draft}
   private handles() {
     const mark=this.preview??this.current
     for (const side of ['start','end'] as const) {
@@ -197,7 +223,7 @@ export class Wave {
       el.hidden=!mark || x<0 || x>this.width
       if (!mark || el.hidden) continue
       el.style.left=`${clamp(x,1,this.width-1)}px`
-      el.style.setProperty('--grip',colors[this.current?.decision??'pending'])
+      el.style.setProperty('--grip',this.color)
       el.setAttribute('aria-valuemin','0')
       el.setAttribute('aria-valuemax',(this.track.frames/SR).toFixed(3))
       el.setAttribute('aria-valuenow',(mark[side]/SR).toFixed(3))
@@ -223,19 +249,18 @@ export class Wave {
     const ctx=this.mini.getContext('2d')
     if (!ctx) return
     ctx.setTransform(ratio,0,0,ratio,0,0)
-    const n=this.peaks.length/2
+    const n=this.peaks.length/4
     ctx.fillStyle='#43788d'
     for (let x=0;x<width;x+=2) {
       let amplitude=0
       const end=Math.min(n,Math.ceil((x+2)*n/width))
       for (let i=Math.floor(x*n/width);i<end;i++)
-        amplitude=Math.max(amplitude,this.peaks[2*i+1],-this.peaks[2*i])
-      const h=Math.max(1,(height-4)*Math.sqrt(amplitude/32767))
+        amplitude=Math.max(amplitude,this.peaks[4*i+1],-this.peaks[4*i],this.peaks[4*i+3],-this.peaks[4*i+2])
+      const h=Math.max(1,(height-4)*Math.sqrt(Math.min(1,amplitude)))
       ctx.fillRect(x,(height-h)/2,1.5,h)
     }
     for (const mark of this.track.marks) {
-      if (mark.untimed) continue
-      ctx.fillStyle=colors[mark.decision]
+      ctx.fillStyle=cut
       const x=width*mark.start/total
       ctx.fillRect(x,2,Math.max(2,width*(mark.end-mark.start)/total),height-4)
     }
@@ -245,7 +270,7 @@ export class Wave {
     const w=this.width,h=this.height
     if (!ctx || !w || !h) return
     ctx.clearRect(0,0,w,h)
-    const mid=Math.round((h+27)/2)
+    const lane=(h-24)/2
     const step=[.05,.1,.2,.5,1,2,5,10,15,30,60,120,240,600,1200,2400].find(n=>n*SR*w/this.span>76)??3600
     const stride=toFrame(step)
     ctx.font='11px "Cascadia Mono", "JetBrains Mono", Consolas, SFMono-Regular, monospace'
@@ -257,37 +282,54 @@ export class Wave {
       ctx.fillStyle='#5c5779'
       if (x<w-54) ctx.fillText(time(at,step<.1?2:step<1?1:0),x+5,16)
     }
-    ctx.fillStyle='#423d6652'
+    const mid=24+lane
+    ctx.fillStyle='#fffaf394'
+    ctx.fillRect(0,mid,w,lane)
+    ctx.fillStyle='#423d6644'
     ctx.fillRect(0,mid,w,1)
-    const bw=w>600?2.45:2.1
-    const n=this.peaks.length/2
-    const scale=(h-46)*.5/32767
-    ctx.fillStyle='#31748f'
+    ctx.fillRect(0,mid-lane/2,w,1)
+    ctx.fillRect(0,mid+lane/2,w,1)
+    const bw=this.span/w < PEAK_STRIDE ? 1 : 2
+    const n=this.peaks.length/4
+    // At high zoom, use the actual audio, not repeated overview bins.
+    const raw=this.span/w*bw<PEAK_STRIDE
+    const scale=(lane-10)*.5
     for (let x=0;x<w;x+=bw) {
-      const start=Math.floor((this.start+x*this.span/w)/PEAK_STRIDE)
-      const end=Math.min(n,Math.ceil((this.start+(x+bw)*this.span/w)/PEAK_STRIDE))
-      let low=0,high=0
-      for (let j=start;j<end;j++) {
-        low=Math.min(low,this.peaks[j*2])
-        high=Math.max(high,this.peaks[j*2+1])
+      const a=this.start+x*this.span/w
+      const b=this.start+(x+bw)*this.span/w
+      let lo=0,hi=0,low=0,high=0
+      if (raw) {
+        ;[lo,hi,low,high]=extrema(this.sound,Math.floor(a),Math.min(this.track.frames,Math.ceil(b)))
+      } else {
+        const end=Math.min(n,Math.ceil(b/PEAK_STRIDE))
+        for (let j=Math.floor(a/PEAK_STRIDE);j<end;j++) {
+          lo=Math.min(lo,this.peaks[j*4]);hi=Math.max(hi,this.peaks[j*4+1])
+          low=Math.min(low,this.peaks[j*4+2]);high=Math.max(high,this.peaks[j*4+3])
+        }
       }
-      ctx.fillRect(x,mid-high*scale,bw-.6,Math.max(1,(high-low)*scale))
+      const draw=(y:number,min:number,max:number,color:string)=>{
+        ctx.fillStyle=color
+        const top=Math.sqrt(Math.min(1,max))*scale, bottom=Math.sqrt(Math.min(1,-min))*scale
+        ctx.fillRect(x,y-top,bw===1?1:1.55,Math.max(1,top+bottom))
+      }
+      draw(mid-lane/2,lo,hi,voices)
+      draw(mid+lane/2,low,high,backing)
     }
     const mark=this.current
     const region=(span:Interval,color:string,selected:boolean)=>{
       const a=this.x(span.start),b=this.x(span.end)
       if (b<0 || a>w) return
       ctx.fillStyle=color+(selected?'52':'36')
-      ctx.fillRect(a,24,Math.max(2,b-a),h-24)
+      ctx.fillRect(a,24,Math.max(2,b-a),lane)
       ctx.fillStyle=color
       ctx.fillRect(a,23,Math.max(2,b-a),selected?4:2)
-      if (!selected) ctx.fillRect(a,24,1,h-24)
+      if (!selected) ctx.fillRect(a,24,1,lane)
     }
     for (const item of this.track.marks) {
-      if (item.id!==mark?.id) region(item,colors[item.decision],false)
+      if (item.id!==mark?.id) region(item,cut,false)
     }
     const area=this.preview??mark
-    if (area) region(area,colors[mark?.decision??'pending'],true)
+    if (area) region(area,this.drag?.side || !this.drag ? this.color : draft,true)
     this.setPosition(this.position,false)
     this.handles()
     const zoom=this.track.frames/this.span

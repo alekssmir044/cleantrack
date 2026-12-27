@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "stores": [
+    "legacyPrefsV1",
+    "legacyTracksV1",
+    "tracks"
+  ],
+  "models": 1,
+  "updatedCache": "2f00095adfebcbe415c4",
+  "offline": true,
+  "manualCuts": 1,
+  "legacyMP3": true,
+  "recoveredBlocks": 2,
+  "bytes": 3039254,
+  "sameVocal": true
+}

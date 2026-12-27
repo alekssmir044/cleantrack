@@ -15,30 +15,10 @@ body:has(dialog[open]) { overflow: hidden }
 .modal-body summary:hover { text-decoration: underline }
 .modal-body details p { margin-block: 9px }
 .model-paths { background: var(--inset); padding: 14px; list-style: none; font: 12px/1.65 var(--mono); border-radius: 8px; overflow-wrap: anywhere }
-.model-table { display: grid; gap: 10px; font-size: 13px }
-.model-table > div { display: flex; gap: 10px; justify-content: space-between }
-.model-table > div:last-child { padding-top: 10px; border-top: 1px solid var(--line) }
 .guide { padding-left: 20px; color: var(--sub) }
 .guide li + li { margin-top: 12px }
 .guide li::marker { color: var(--pine) }
 .guide b { color: var(--text) }
-.keys,.stats { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; color: var(--sub) }
-.keys kbd,.stats dd { color: var(--text); justify-self: end; font-size: 13px; font-weight: 550 }
+.keys { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; color: var(--sub) }
+.keys kbd { color: var(--text); justify-self: end; font-size: 13px; font-weight: 550 }
 .keys kbd { background: var(--lift); border-radius: 4px; padding: 2px 6px; font-family: var(--mono) }
-.stats { gap: 10px; padding-block: 12px; border-block: 1px solid var(--line) }
-.report-rows { list-style: none; display: grid; gap: 8px; font-size: 13px }
-.report-rows li { display: flex; flex-wrap: wrap; gap: 3px 14px; justify-content: space-between }
-.report-rows li span:first-child { color: var(--sub) }
-#dictionary-form label { font-weight: 550 }
-#word-error:not(:empty) { margin-top: 8px }
-.dictionary-form { display: flex; gap: 8px; margin-top: 8px }
-.dictionary-form input { flex: 1 }
-.custom-list { list-style: none }
-.custom-list li { display: flex; gap: 10px; justify-content: space-between; border-bottom: 1px solid var(--line); align-items: center; padding: 4px 0 }
-@media (max-width: 600px) {
-  .modal-head { padding: 12px 12px 12px 18px }
-  .modal-body { padding: 18px }
-  .modal-actions { flex-direction: column }
-  .modal-body .setup { grid-template-columns: 1fr }
-  .dictionary-form .btn { padding-inline: 12px }
-}

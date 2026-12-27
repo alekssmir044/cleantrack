@@ -6,7 +6,7 @@
     "channels": 1,
     "outputRate": 44100,
     "frames": 264600,
-    "ms": 37,
+    "ms": 85,
     "max": 0,
     "rms": 0
   },
@@ -17,7 +17,7 @@
     "channels": 2,
     "outputRate": 44100,
     "frames": 485100,
-    "ms": 60,
+    "ms": 101,
     "max": 0,
     "rms": 0
   },
@@ -28,7 +28,7 @@
     "channels": 2,
     "outputRate": 48000,
     "frames": 528000,
-    "ms": 54,
+    "ms": 100,
     "max": 0,
     "rms": 0
   },
@@ -39,9 +39,9 @@
     "channels": 2,
     "outputRate": 44100,
     "frames": 485100,
-    "ms": 209,
+    "ms": 421,
     "max": 0.00004540383815765381,
-    "rms": 0.0000017814026976057712
+    "rms": 0.0000017815270809908962
   },
   {
     "name": "coreaudio-alac.m4a",
@@ -50,7 +50,7 @@
     "channels": 2,
     "outputRate": 44100,
     "frames": 485100,
-    "ms": 57,
+    "ms": 117,
     "max": 0,
     "rms": 0
   },
@@ -61,7 +61,7 @@
     "channels": 2,
     "outputRate": 44100,
     "frames": 485100,
-    "ms": 56,
+    "ms": 120,
     "max": 0,
     "rms": 0
   },
@@ -72,7 +72,7 @@
     "channels": 2,
     "outputRate": 96000,
     "frames": 576000,
-    "ms": 70,
+    "ms": 128,
     "max": 0,
     "rms": 0
   },
@@ -83,9 +83,9 @@
     "channels": 2,
     "outputRate": 44100,
     "frames": 264600,
-    "ms": 204,
+    "ms": 492,
     "max": 0.00027768639847636223,
-    "rms": 0.0000012634450337356797
+    "rms": 0.0000012634511184459099
   },
   {
     "name": "low-alac.m4a",
@@ -94,7 +94,7 @@
     "channels": 1,
     "outputRate": 32000,
     "frames": 192000,
-    "ms": 12,
+    "ms": 21,
     "max": 0,
     "rms": 0
   },
@@ -105,9 +105,9 @@
     "channels": 1,
     "outputRate": 44100,
     "frames": 264600,
-    "ms": 49,
+    "ms": 82,
     "max": 0.0012183014769107103,
-    "rms": 0.000003812549606935646
+    "rms": 0.000003812869352592859
   },
   {
     "name": "noise-alac.m4a",
@@ -116,7 +116,7 @@
     "channels": 2,
     "outputRate": 44100,
     "frames": 17533,
-    "ms": 1,
+    "ms": 2,
     "max": 0,
     "rms": 0
   },
@@ -138,7 +138,7 @@
     "channels": 1,
     "outputRate": 44100,
     "frames": 44100,
-    "ms": 0,
+    "ms": 1,
     "max": 0,
     "rms": 0
   },

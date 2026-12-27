@@ -12,7 +12,7 @@ function checkTensor(metadata: readonly ort.InferenceSession.ValueMetadata[], na
 export async function openSeparator(read: ModelReader) {
   Object.assign(ort.env.wasm, wasmOptions())
   const response = await read('htdemucs_ft_vocals_fp16weights.onnx')
-  if (!response.ok) throw new Error('Веса Demucs недоступны. Подготовьте модели заново.')
+  if (!response.ok) throw new Error('Веса Demucs недоступны. Повторите подготовку модели.')
   const session = await ort.InferenceSession.create(new Uint8Array(await response.arrayBuffer()), {
     executionProviders:['wasm'], graphOptimizationLevel:'disabled', extra:{session:{disable_prepacking:'1'}},
     executionMode:'sequential', enableCpuMemArena:false, enableMemPattern:false

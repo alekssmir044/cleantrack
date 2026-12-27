@@ -1,21 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
-import {SR,ASR_RATE,WINDOW,HOP,OVERLAP} from '../src/engine/runtime.ts'
-import {inputBlock,windowCount,joinWindow,windowTail,downsample} from '../src/audio/windows.ts'
-import {envelope,editedFrames,planEdits,render,toFrame,FADE} from '../src/audio/render.ts'
+import {SR,WINDOW,HOP,OVERLAP} from '../src/engine/runtime.ts'
+import {inputBlock,windowCount,joinWindow,windowTail} from '../src/audio/windows.ts'
+import {layers,envelope,editedFrames,planEdits,render,toFrame,FADE} from '../src/audio/render.ts'
+import {pcm24,wavHeader,wavSize} from '../src/audio/wav.ts'
+import {Player} from '../src/audio/player.ts'
 import {packVocal,unpackVocal} from '../src/storage/files.ts'
 import {makePeaks,validateInput} from '../src/audio/decode.ts'
 
 const timeline=JSON.parse(readFileSync('qa/timeline-cases.json'))
 const N=timeline.duration*SR
 const sine=(n,hz,level=.15)=>Float32Array.from({length:n},(_,i)=>level*Math.sin(i*2*Math.PI*hz/SR))
-function marker(start,end,method='remove',priority=0,decision='cut') {
-  return {start,end,method,decision,priority}
-}
+const marker=(start,end)=>({start,end})
 
 test('Exact format, hop and empty input',()=>{
-  assert.deepEqual([SR,ASR_RATE,WINDOW,HOP,OVERLAP],[44100,16000,343980,257985,85995])
+  assert.deepEqual([SR,WINDOW,HOP,OVERLAP],[44100,343980,257985,85995])
   assert.equal(windowCount(0),0)
   assert.throws(()=>joinWindow(new Float32Array(WINDOW),undefined,0,100))
   assert.throws(()=>joinWindow(new Float32Array(WINDOW*2),undefined,1,WINDOW*2))
@@ -69,77 +69,73 @@ test('Two differing estimates crossfade once, complementary weights, no step',()
   for (let i=1;i<=OVERLAP;i++) assert.ok(block[i]>=block[i-1] && block[i]-block[i-1]<.00005)
 })
 
-test('16 kHz conversion preserves time, DC and passband with alias rejection',()=>{
-  for (const n of [1,44100,44101,343980,SR*35+17]) {
-    const y=downsample(new Float32Array(n).fill(.25))
-    assert.equal(y.length,Math.max(1,Math.round(n*160/441)))
-    assert.ok(y.every(Number.isFinite))
-    if (y.length>60) assert.ok(y.subarray(30,-30).every(v=>Math.abs(v-.25)<1e-6))
-  }
-  for (const hz of [253,461,1000,3750,11900]) {
-    const y=downsample(sine(SR*2,hz,.5))
-    let maxError=0
-    for (let i=50;i<y.length-50;i++) {
-      const ref=hz>8000?0:Math.sin(2*Math.PI*i*hz/16000)*.5
-      maxError=Math.max(maxError,Math.abs(y[i]-ref))
-    }
-    assert.ok(maxError<.0005,`Frequency ${hz}, maximum error ${maxError}`)
-  }
-  const impulse=new Float32Array(44100*35)
-  for (const i of [1,25,34]) impulse[SR*i]=1
-  const result=downsample(impulse)
-  for (const i of [1,25,34]) assert.ok(result[ASR_RATE*i]>.3)
-})
-
-for (const item of timeline.cases) test('QA timeline · '+item.test,()=>{
-  const list=item.inputs.map(([a,b])=>marker(toFrame(a),b==null?null:toFrame(b),'remove',
-    ['accepted','rejected'].includes(item.status)?1:0,item.status==='yellow'?'pending':item.status==='rejected'?'keep':'cut'))
+for (const item of timeline.cases.filter(c=>!c.status)) test('Manual timeline · '+item.test,()=>{
+  const list=item.inputs.map(([a,b])=>marker(toFrame(a),b==null?null:toFrame(b)))
   const edits=planEdits(list,N)
   assert.equal(editedFrames(edits),item.expectedEditedFrames)
   if (item.test.includes('touching')) assert.equal(edits.length,1)
 })
 
-test('Manual ranges win, later decisions override, kept ranges protect audio',()=>{
-  assert.deepEqual(planEdits([
-    marker(-20,4100),marker(200,1200,'beep',2),marker(250,300,'reverse',3),marker(900,1020,'beep',4,'keep'),
-    marker(100,300,'beep',15,'pending'),marker(0,200),marker(N+20,N+30),marker(NaN,100)
-  ],2000),[
-    {start:0,end:100,method:'remove'},{start:200,end:250,method:'beep'},
-    {start:250,end:300,method:'reverse'},{start:300,end:900,method:'beep'},
-    {start:1020,end:1200,method:'beep'},{start:1200,end:2000,method:'remove'}
-  ])
+test('Unordered manual selections merge once and clamp to whole sample positions',()=>{
+  const ranges=[marker(80,125),marker(900,2000),marker(-20,80),marker(120,250),marker(120,250),
+    marker(500,500),marker(NaN,100),marker(40.9,500),marker(-10,-2),marker(1001,1003)]
+  const before=structuredClone(ranges)
+  assert.deepEqual(planEdits(ranges,1000),[marker(0,250),marker(900,1000)])
+  assert.deepEqual(ranges,before)
+  assert.deepEqual(planEdits(ranges,0),[])
 })
 
-for (const method of ['remove','beep','reverse']) test('Known foreground + stereo background · '+method,()=>{
+for (const layer of layers) test('Stereo layer stays aligned in player and export blocks · '+layer,()=>{
   const n=toFrame(2.77),from=toFrame(.315),to=toFrame(2.395)
   const vocal=[sine(n,701,.3),sine(n,502,.2)]
   const bg=[sine(n,253),sine(n,461)]
   const original=bg.map((ch,c)=>ch.map((x,i)=>x+vocal[c][i]))
-  const snapshot=original.map(x=>x.slice())
-  const edits=planEdits([marker(from,to,method),marker(from+70,to,method)],n)
   const sound={original,vocal}
-  const {channels,limited}=render(sound,edits,0,n)
+  const snapshot=structuredClone(sound)
+  const edits=planEdits([marker(from,to),marker(from+70,to)],n)
+  const {channels,limited}=render(sound,edits,0,n,layer)
   assert.equal(limited,0)
   for (let ch=0;ch<2;ch++) {
-    assert.deepEqual(channels[ch].subarray(0,from+1),snapshot[ch].subarray(0,from+1))
-    assert.deepEqual(channels[ch].subarray(to-1),snapshot[ch].subarray(to-1))
-    let max=0
-    for (let i=from+FADE;i<to-FADE;i++) {
-      const expected=bg[ch][i]+(method==='beep'?.105*Math.sin(2*Math.PI*920*(i-from)/SR):
-        method==='reverse'?vocal[ch][from+to-1-i]:0)
-      max=Math.max(max,Math.abs(channels[ch][i]-expected))
+    assert.notEqual(channels[ch].buffer,original[ch].buffer)
+    assert.notEqual(channels[ch].buffer,vocal[ch].buffer)
+    if (layer==='result') {
+      assert.deepEqual(channels[ch].subarray(0,from+1),original[ch].subarray(0,from+1))
+      assert.deepEqual(channels[ch].subarray(to-1),original[ch].subarray(to-1))
+    } else {
+      assert.deepEqual(render(sound,[],0,n,layer).channels[ch],channels[ch])
     }
+    const expected=layer==='original'?original:layer==='vocals'?vocal:bg
+    const a=layer==='result'?from+FADE:0
+    const b=layer==='result'?to-FADE:n
+    let max=0
+    for (let i=a;i<b;i++) max=Math.max(max,Math.abs(channels[ch][i]-expected[ch][i]))
     assert.ok(max<1e-6,'Max absolute difference with known target '+max)
     assert.ok(channels[ch].every(Number.isFinite))
   }
   for (const step of [22050,32768,1723]) {
     for (let i=0;i<n;i+=step) {
       const end=Math.min(n,i+step)
-      const sub=render(sound,edits,i,end)
+      const sub=render(sound,edits,i,end,layer)
       for (let ch=0;ch<2;ch++) assert.deepEqual(sub.channels[ch],channels[ch].subarray(i,end))
     }
   }
-  assert.deepEqual(original,snapshot)
+  assert.deepEqual(sound,snapshot)
+})
+
+test('Mono result with no edits is exact original, full selection is exact accompaniment',()=>{
+  const n=SR*3+1
+  const sound={original:[sine(n,199)],vocal:[sine(n,331)]}
+  const result=render(sound,[],0,n,'result')
+  assert.deepEqual(result.channels,sound.original)
+  const full=render(sound,[marker(0,n)],0,n,'result')
+  assert.deepEqual(full,render(sound,[],0,n,'instrumental'))
+  const range=render(sound,[marker(0,1200),marker(n-800,n)],0,n)
+  assert.deepEqual(range.channels[0].subarray(0,700),full.channels[0].subarray(0,700))
+  assert.deepEqual(range.channels[0].subarray(n-400),full.channels[0].subarray(n-400))
+  assert.deepEqual(range.channels[0].subarray(1200,n-800),sound.original[0].subarray(1200,n-800))
+  assert.throws(()=>render(sound,[],-1,n))
+  assert.throws(()=>render(sound,[],10,n+1))
+  assert.throws(()=>render({...sound,vocal:[new Float32Array()]},[],0,n,'vocals'))
 })
 
 test('Envelope endpoints, clipping only inside the cut, reject invalid samples',()=>{
@@ -194,18 +190,6 @@ test('Info catches an MP3 truncated on an exact frame boundary',{skip:!existsSyn
   const mp3=readFileSync('qa/stereo-48000.mp3')
   assert.throws(()=>validateInput(mp3.subarray(0,mp3.length-576*25),'cut.mp3'),/меньше кадров/)
 })
-test('Yellow regions remain original against automatic overlap. Explicit decisions take priority',()=>{
-  const red=marker(100,3000)
-  const yellow=marker(700,1400,'beep',0,'pending')
-  for (const pairs of [[red,yellow],[yellow,red]]) {
-    assert.deepEqual(planEdits(pairs,4000),[
-      {start:100,end:700,method:'remove'},{start:1400,end:3000,method:'remove'}
-    ])
-    const edits=planEdits([...pairs,marker(810,1310,'beep',2)],4000)
-    assert.equal(edits.length,3)
-    assert.deepEqual(edits[1],{start:810,end:1310,method:'beep'})
-  }
-})
 test('Owned previews and decoded export buffers can be released without touching other tracks',async()=>{
   const {releaseSound}=await import('../src/audio/release.ts')
   const shared=new Float32Array(400)
@@ -217,5 +201,125 @@ test('Owned previews and decoded export buffers can be released without touching
   if (ArrayBuffer.prototype.transfer) {
     assert.equal(sound.original[0].length,0)
     assert.equal(sound.vocal[0].length,0)
+  }
+})
+
+for (const channels of [1,2]) test('WAV has exact lengths and packed signed PCM, channels '+channels,()=>{
+  const n=65537
+  const sound=[sine(n,253,.98),sine(n,461,.4)].slice(0,channels)
+  const header=Buffer.from(wavHeader(n,channels))
+  const bytes=3*channels*n
+  assert.equal(header.length,44)
+  assert.equal(header.toString('ascii',0,4),'RIFF')
+  assert.equal(header.readUInt32LE(4),36+bytes+bytes%2)
+  assert.equal(header.toString('ascii',8,16),'WAVEfmt ')
+  assert.equal(header.readUInt32LE(16),16)
+  assert.equal(header.readUInt16LE(20),1)
+  assert.equal(header.readUInt16LE(22),channels)
+  assert.equal(header.readUInt32LE(24),SR)
+  assert.equal(header.readUInt32LE(28),SR*3*channels)
+  assert.equal(header.readUInt16LE(32),3*channels)
+  assert.equal(header.readUInt16LE(34),24)
+  assert.equal(header.toString('ascii',36,40),'data')
+  assert.equal(header.readUInt32LE(40),bytes)
+  assert.equal(wavSize(n,channels),44+bytes+bytes%2)
+  const blocks=[]
+  for (let a=0;a<n;a+=32768) blocks.push(pcm24(sound.map(ch=>ch.subarray(a,a+32768))))
+  const packed=Buffer.concat(blocks)
+  assert.deepEqual(packed,Buffer.from(pcm24(sound)))
+  assert.equal(packed.length,bytes)
+  let max=0
+  for (let i=0;i<n;i++) for (let c=0;c<channels;c++) {
+    const value=packed.readIntLE(3*(i*channels+c),3)/8388608
+    max=Math.max(max,Math.abs(value-sound[c][i]))
+  }
+  assert.ok(max<=.5/8388608)
+})
+
+test('WAV limits signed endpoints and rejects invalid RIFF sizes and samples',()=>{
+  const values=Float32Array.of(-2,-1,-1/8388608,0,1/8388608,1,2)
+  const packed=Buffer.from(pcm24([values]))
+  assert.deepEqual(Array.from(values,(_,i)=>packed.readIntLE(i*3,3)),
+    [-8388608,-8388608,-1,0,1,8388607,8388607])
+  assert.throws(()=>pcm24([Float32Array.of(NaN)]))
+  assert.throws(()=>wavHeader(0,1))
+  assert.throws(()=>wavHeader(2**30,2))
+  assert.throws(()=>wavHeader(1,3))
+})
+
+test('Switching layers keeps the shared playback clock and scheduled samples',async()=>{
+  const previousWindow=globalThis.window,previousAudio=globalThis.AudioContext
+  const starts=[],nodes=[],stops=[]
+  let clock
+  globalThis.window=globalThis
+  globalThis.AudioContext=class {
+    currentTime=0
+    constructor(){clock=this}
+    createGain() {
+      const gain={value:0,cancelScheduledValues(){},setValueAtTime(v){this.value=v},
+        linearRampToValueAtTime(v){this.value=v}}
+      nodes.push(gain)
+      return {gain,connect(){}}
+    }
+    createBuffer(channels,length,hz) {
+      assert.equal(hz,SR)
+      const data=Array.from({length:channels},()=>new Float32Array(length))
+      return {getChannelData:c=>data[c]}
+    }
+    createBufferSource() {
+      return {connect(){},disconnect(){},stop(t){stops.push(t)},start(t){starts.push({t,buffer:this.buffer})}}
+    }
+    resume(){}
+    close(){}
+  }
+  const n=2*SR
+  const sound={original:[sine(n,417)],vocal:[sine(n,215)]}
+  const edits=[marker(200,8500)]
+  const player=new Player(sound)
+  try {
+    assert.equal(player.layer,'original')
+    player.setEdits(edits)
+    await player.play(173,SR)
+    const start=Math.ceil(.025*SR)
+    assert.equal(starts.length,8)
+    for (const [i,layer] of layers.entries()) {
+      const {t,buffer}=starts[i]
+      assert.equal(t,start/SR)
+      assert.deepEqual(buffer.getChannelData(0),render(sound,edits,173,173+22050,layer).channels[0])
+      clock.currentTime=(start+1530*(i+1))/SR
+      const frame=player.frame
+      assert.equal(frame,173+1530*(i+1))
+      player.listen(layer)
+      assert.equal(player.layer,layer)
+      assert.equal(player.frame,frame)
+      assert.deepEqual(nodes.map(node=>node.value),layers.map(l=>Number(l===layer)))
+      assert.equal(starts.length,8)
+      assert.equal(player.playing,true)
+    }
+    const before=player.frame
+    player.setEdits([])
+    assert.equal(player.frame,before)
+    assert.equal(player.playing,true)
+    assert.equal(starts.length,10,'only two remaining result blocks were replaced')
+    assert.deepEqual(stops,[starts[8].t,starts[8].t])
+    const replacement=starts[8].buffer.getChannelData(0)
+    const at=Math.round(starts[8].t*SR)-start+173
+    assert.equal(replacement[0],render(sound,edits,at,at+1).channels[0][0])
+    assert.deepEqual(replacement.subarray(600),sound.original[0].subarray(at+600,at+replacement.length))
+    player.setEdits(edits)
+    assert.equal(stops.length,4,'rapid changes do not stop earlier sources twice')
+    assert.equal(player.frame,before)
+    assert.equal(player.playing,true)
+    player.pause()
+    const frame=player.frame
+    player.listen('vocals')
+    assert.equal(player.frame,frame)
+    assert.equal(player.playing,false)
+  } finally {
+    player.destroy()
+    if (previousWindow===undefined) delete globalThis.window
+    else globalThis.window=previousWindow
+    if (previousAudio===undefined) delete globalThis.AudioContext
+    else globalThis.AudioContext=previousAudio
   }
 })

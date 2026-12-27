@@ -1,8 +1,10 @@
 export const SR = 44_100
-export const ASR_RATE = 16_000
 export const WINDOW = 343_980
 export const OVERLAP = 85_995
 export const HOP = WINDOW - OVERLAP
+
+// Bump when the model, sample conversion or overlap algorithm changes.
+export const analysisVersion = 'ht-2ef0d75_pcm44100_v1'
 
 export type ModelReader = (path: string) => Promise<Response>
 

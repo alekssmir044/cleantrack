@@ -16,12 +16,12 @@ export async function connectModel(url:string,opts:RequestInit,again:(attempt:nu
       response=await fetch(url,{...opts,signal:controller.signal})
     } catch (error) {
       if(attempt<delays.length && (controller.signal.aborted || error instanceof TypeError))continue
-      if(controller.signal.aborted)throw new Error('Время подключения истекло. Проверьте сеть или выберите папку с моделями.')
+      if(controller.signal.aborted)throw new Error('Время подключения истекло. Проверьте сеть или выберите папку с Demucs.')
       throw error
     } finally { clearTimeout(timer) }
     if(response.ok && response.body) return response.body
     await response.body?.cancel()
     if(attempt<delays.length && [408,500,502,504].includes(response.status))continue
-    throw new Error(`Hugging Face вернул HTTP ${response.status}. Повторите позже или выберите папку с моделями.`)
+    throw new Error(`Hugging Face вернул HTTP ${response.status}. Повторите позже или выберите папку с Demucs.`)
   }
 }
