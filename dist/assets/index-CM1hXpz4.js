@@ -138,7 +138,7 @@ var en=Object.defineProperty,e=(e,t)=>{let n=Object.setPrototypeOf({},null);for(
   ${t.length?`<p class="explain">Выберите трек, чтобы послушать дорожки или вручную убрать часть вокала.</p><div class="panel">${m5(e,t)}</div>`:`<div class="empty-note">${a5(`edit`,42)}<h2>Сначала разделите трек</h2><p>Здесь можно будет послушать обе дорожки и убрать вокал на выбранных фрагментах.</p>
     <a class="btn primary" href="#queue">К разделению</a></div>`}`}($)):m7===`history`?c5(l7,function(e,t){let n=e.tracks.slice().reverse(),r=n.filter(e=>e.name.toLocaleLowerCase(`ru`).includes(t.toLocaleLowerCase(`ru`).trim()));return`<div class="page-title"><h1>История</h1>${n.length?`<div class="button-line">${d5(e)}<label class="search">${a5(`search`)}<input type="search" name="filter" id="search" aria-label="Поиск по названию" placeholder="Найти трек…" value="${o5(t)}" autocomplete="off" spellcheck="false"></label></div>`:``}</div>
     <p class="explain">Исходники и правки хранятся в этом браузере по адресу ${o5(location.origin)}. Очистка данных сайта удалит историю.</p>
-    ${r.length?`<div class="panel">${m5(e,r,!0)}</div>`:n.length?`<div class="empty-note">Совпадений нет. Измените запрос.</div>`:`<div class="empty-note">${a5(`history`,40)}<h2>Пока нет сохранённых треков</h2><p>Здесь появятся файлы из очереди вместе с правками.</p>${Z(`add`,`Добавить треки`,`primary`,`plus`,!!e.busy)}</div>`}`}($,h7)):c5(l7,function(e){let t=e.queue,n=!t.length,r=t.some(e=>d(e)||[`error`,`cancelled`,`missing`].includes(e.phase));return`<div class="layout ${n?`initial`:``}">
+    ${r.length?`<div class="panel">${m5(e,r,!0)}</div>`:n.length?`<div class="empty-note">Совпадений нет. Измените запрос.</div>`:`<div class="empty-note">${a5(`history`,40)}<h2>Пока нет сохранённых треков</h2><p>Здесь появятся файлы из очереди вместе с правками.</p>${Z(`add`,`Добавить треки`,`primary`,`plus`,!!e.busy)}</div>`}`}($,h7)):c5(l7,function(e){let t=e.queue,n=!t.length,r=t.some(e=>d(e)||[`error`,`cancelled`,`missing`].includes(e.phase)),i=e.busy===`process`?`Чтобы добавить треки, нажмите «Пауза».`:e.busy&&e.busy!==`saving`?``:r?Z(`archive`,`Убрать завершённые`,`text-btn`,void 0,!!e.busy):`Можно перетащить ещё файлы`;return`<div class="layout ${n?`initial`:``}">
     <div class="queue">
       <div class="page-title"><h1>${n?`Отделить вокал от инструментала`:`Очередь треков`}</h1>
         ${n?`<span class="formats">WAV 24 бит / MP3 320 кбит/с</span>`:Z(`add`,`Добавить треки`,`secondary`,`plus`,!!e.busy&&e.busy!==`saving`)}
@@ -159,7 +159,7 @@ var en=Object.defineProperty,e=(e,t)=>{let n=Object.setPrototypeOf({},null);for(
     </div>
   </div>`}(e)}${m5(e,t)}
       <div class="queue-bottom"><span>${a5(`wave`,16)}Вокал и инструментал · 44,1 кГц</span>
-        ${r?Z(`archive`,`Убрать завершённые`,`text-btn`,void 0,!!e.busy):`Можно перетащить ещё файлы`}
+        ${i}
       </div></div>`}
       ${n?`<p class="output-hint">Скачайте обе дорожки отдельно или уберите вокал вручную на выбранных фрагментах.</p>`:``}
       ${n&&(!e.modelsReady||e.busy===`install`)?f5(e):``}
