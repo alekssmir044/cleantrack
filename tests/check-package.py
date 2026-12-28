@@ -20,12 +20,13 @@ with ZipFile(archive) as z:
         mode=info.external_attr>>16
         assert stat.S_ISREG(mode),n
         assert stat.S_IMODE(mode)==(0o755 if n.endswith('.command') else 0o644),n
-        assert info.file_size <= 16_000_000,n
+        limit=27_000_000 if n=='CleanTrack/dist/runtime/ort-wasm-simd-threaded.asyncify.wasm' else 16_000_000
+        assert info.file_size <= limit,n
         source=Path(*path.parts[1:])
         assert source.is_file() and z.read(n)==source.read_bytes(),n
     assert [n for n in names if n.endswith('.command')]==['CleanTrack/Чистый трек.command']
     assert [n for n in names if n.startswith('CleanTrack/dist/') and n.endswith('.html')]==['CleanTrack/dist/index.html']
-    for required in ['package.json','package-lock.json','dist/sw.js','dist/index.html','Чистый трек.command','scripts/serve.mjs',
+    for required in ['package.json','package-lock.json','dist/sw.js','dist/runtime/ort-wasm-simd-threaded.asyncify.wasm','dist/index.html','Чистый трек.command','scripts/serve.mjs',
                      'MODELS.md','README.md','QA.md','src/main.ts','src/engine/assets.json','tests/README.md']:
         assert 'CleanTrack/'+required in names,required
     for folder in ('src','dist','scripts','public','licenses','tests','docs'):

@@ -6,6 +6,7 @@ import { decode, makePeaks } from '../audio/decode.ts'
 import { releaseSamples } from '../audio/release.ts'
 import { analysisVersion, HOP } from './runtime.ts'
 import { runWorker } from './jobs.ts'
+import { recordBackend, withAcceleration } from './acceleration.ts'
 
 export interface Progress {label:string; value:number; detail?:unknown}
 export type Notify = (progress:Progress)=>void
@@ -20,7 +21,8 @@ export async function separate(t:Track, signal:AbortSignal, notify:Notify) {
   t.phase='decode'
   notify({label:'Читаем аудио',value:0})
   const start=performance.now()
-  const original=await decode(await getFile(t.id,'source'),t.name,signal)
+  const source=await getFile(t.id,'source')
+  let original=await decode(source,t.name,signal)
   try {
     signal.throwIfAborted()
     const frames=original[0].length
@@ -40,22 +42,37 @@ export async function separate(t:Track, signal:AbortSignal, notify:Notify) {
     t.phase='separate'
     await save(t)
     const announce=(label:string,detail?:unknown)=>notify({label,detail,value:.03+.96*t.vocalBlocks/count})
-    announce('Запускаем Demucs')
-    signal.throwIfAborted()
-    await runWorker<{kind:'done'},Separation>(
-      new Worker(new URL('./demucs.worker.ts',import.meta.url),{type:'module',name:'Demucs · разделение'}),
-      {id:t.id,input:original,from:t.vocalBlocks},signal,async msg=>{
-        if (msg.kind==='init') {
-          addTime(t,'demucsInit',msg.ms)
-        } else {
-          addTime(t,'demucs',msg.ms)
-          t.vocalBlocks=msg.completed
-          t.vocalBytes+=msg.bytes
-          await save(t)
-        }
-        if (t.vocalBlocks===count) announce('Сохраняем дорожки')
-        else announce(`Разделяем · ${t.vocalBlocks+1} из ${count}`,msg.kind==='init'?msg.meta:undefined)
-      },original.map(v=>v.buffer))
+    await withAcceleration(signal, async backend=>{
+      // Teardown can fail even after the last block was committed.
+      if (t.vocalBlocks===count) return
+      const gpu=backend==='webgpu'
+      const label=gpu?'WebGPU':'CPU'
+      // The failed worker was terminated and owns the previous PCM. Decode
+      // again only on fallback, without retaining a second copy for long tracks.
+      if (!original[0].byteLength) {
+        announce('Переходим на CPU')
+        original=await decode(source,t.name,signal)
+        if (original[0].length!==frames || original.length!==t.channels)
+          throw new Error('Параметры исходника изменились. Привяжите файл заново.')
+      }
+      signal.throwIfAborted()
+      announce(gpu?'Проверяем WebGPU':'Запускаем на CPU')
+      await runWorker<{kind:'done'},Separation>(
+        new Worker(new URL('./demucs.worker.ts',import.meta.url),{type:'module',name:'Demucs · разделение'}),
+        {id:t.id,input:original,from:t.vocalBlocks,backend},signal,async msg=>{
+          if (msg.kind==='init') {
+            addTime(t,'demucsInit',msg.ms)
+          } else {
+            addTime(t,'demucs',msg.ms)
+            recordBackend(t,backend)
+            t.vocalBlocks=msg.completed
+            t.vocalBytes+=msg.bytes
+            await save(t)
+          }
+          if (t.vocalBlocks===count) announce('Сохраняем дорожки')
+          else announce(`${label} · блок ${t.vocalBlocks+1} из ${count}`,msg.kind==='init'?msg.meta:undefined)
+        },original.map(v=>v.buffer),gpu?90_000:0)
+    })
   } finally {
     // Successful transfers already detached these buffers. If preparation
     // was cancelled earlier, release the decoded PCM before the next track.

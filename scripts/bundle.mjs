@@ -9,7 +9,7 @@ import {extname} from 'node:path'
 const files=['.gitignore','.npmrc','index.html','package.json','package-lock.json','tsconfig.json','vite.config.mjs',
   'models.reference.json','MODELS.md','README.md','QA.md','Чистый трек.command','render.yaml',
   'qa/timeline-cases.json','qa/check-export.py','qa/window-reference.mjs']
-const allowed=new Set('.html .js .mjs .ts .css .json .txt .svg .woff2 .md .wasm .py .png'.split(' '))
+const allowed=new Set('.html .js .mjs .cjs .ts .css .json .txt .svg .woff2 .md .wasm .py .png'.split(' '))
 async function list(dir) {
   for(const entry of await readdir(dir,{withFileTypes:true})) {
     if(entry.name.startsWith('.') || entry.name==='__pycache__')continue
@@ -28,7 +28,8 @@ const writer=new ZipWriter(Writable.toWeb(stream),{useWebWorkers:false,level:6,b
 try {
   for (const path of files.sort()) {
     const meta=await lstat(path)
-    if(!meta.isFile() || meta.size>16e6 || path.includes('..')) throw Error('Неожиданный файл '+path)
+    const maxBytes=path==='dist/runtime/ort-wasm-simd-threaded.asyncify.wasm'?27e6:16e6
+    if(!meta.isFile() || meta.size>maxBytes || path.includes('..')) throw Error('Неожиданный файл '+path)
     await writer.add('CleanTrack/'+path,new BlobReader(await openAsBlob(path)),{
       unixMode:path.endsWith('.command')?0o100755:0o100644,lastModDate:meta.mtime
     })

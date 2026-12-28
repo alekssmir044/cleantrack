@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "frames": 485100,
+  "channels": 2,
+  "sampleRate": 44100,
+  "editsCompared": true,
+  "limits": {
+    "minCorrelation": 0.9999,
+    "maxLevelChangeDb": 0.1,
+    "maxRelativeRms": 0.01,
+    "maxErrorPeak": 0.01,
+    "maxSumPeak": 4.76837158203125e-07,
+    "noiseFloor": 1e-05
+  },
+  "layers": {
+    "vocals": [
+      {
+        "cpuRms": 0.08732936707375334,
+        "acceleratedRms": 0.08733076901038903,
+        "levelChangeDb": 0.00013943727710772437,
+        "correlation": 0.9999999962572964,
+        "lagFrames": 0,
+        "errorRms": 7.684154603252887e-06,
+        "errorPeak": 0.000156402587890625,
+        "failed": []
+      },
+      {
+        "cpuRms": 0.08740841078587537,
+        "acceleratedRms": 0.08740999440334243,
+        "levelChangeDb": 0.00015736474123894046,
+        "correlation": 0.9999999962715217,
+        "lagFrames": 0,
+        "errorRms": 7.711983862489217e-06,
+        "errorPeak": 0.00013566017150878906,
+        "failed": []
+      }
+    ],
+    "instrumental": [
+      {
+        "cpuRms": 0.03109709016157318,
+        "acceleratedRms": 0.031099169802568098,
+        "levelChangeDb": 0.0005808558966662046,
+        "correlation": 0.9999999717132706,
+        "lagFrames": 0,
+        "errorRms": 7.684201287250054e-06,
+        "errorPeak": 0.00015628337860107422,
+        "failed": []
+      },
+      {
+        "cpuRms": 0.03200016487544582,
+        "acceleratedRms": 0.03199940796053298,
+        "levelChangeDb": -0.00020545385249550938,
+        "correlation": 0.9999999712448384,
+        "lagFrames": 0,
+        "errorRms": 7.71190561106757e-06,
+        "errorPeak": 0.00013554096221923828,
+        "failed": []
+      }
+    ],
+    "sum": [
+      {
+        "cpuRms": 0.0936500836053737,
+        "acceleratedRms": 0.09365008368237883,
+        "levelChangeDb": 7.142096583942331e-09,
+        "correlation": 0.9999999999996563,
+        "lagFrames": 0,
+        "errorRms": 6.865270262085287e-08,
+        "errorPeak": 1.1920928955078125e-07,
+        "failed": []
+      },
+      {
+        "cpuRms": 0.09376495603226415,
+        "acceleratedRms": 0.09376495596612133,
+        "levelChangeDb": -6.127120715288147e-09,
+        "correlation": 0.9999999999996336,
+        "lagFrames": 0,
+        "errorRms": 6.880124982101628e-08,
+        "errorPeak": 1.1920928955078125e-07,
+        "failed": []
+      }
+    ],
+    "result": [
+      {
+        "cpuRms": 0.09150520013445244,
+        "acceleratedRms": 0.09150521101885425,
+        "levelChangeDb": 1.033173055400625e-06,
+        "correlation": 0.9999999999122997,
+        "lagFrames": 0,
+        "errorRms": 1.211932636291851e-06,
+        "errorPeak": 4.696846008300781e-05,
+        "failed": []
+      },
+      {
+        "cpuRms": 0.09161643941953204,
+        "acceleratedRms": 0.09161643023263628,
+        "levelChangeDb": -8.709830589232252e-07,
+        "correlation": 0.9999999999021745,
+        "lagFrames": 0,
+        "errorRms": 1.2815208162641085e-06,
+        "errorPeak": 4.649162292480469e-05,
+        "failed": []
+      }
+    ]
+  }
+}

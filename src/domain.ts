@@ -11,6 +11,7 @@ export const phaseNames: Record<Phase, string> = {
   paused:'На паузе', cancelled:'Отменено', error:'Ошибка', missing:'Нужен исходник', done:'Готово',
 }
 export type Measure = 'copy' | 'decode' | 'demucsInit' | 'demucs' | 'encode' | 'reuse'
+export type Backend = 'webgpu' | 'wasm'
 export interface Track {
   marks: Mark[]
   id: string
@@ -26,6 +27,7 @@ export interface Track {
   channels: 1 | 2
   vocalBlocks: number
   vocalBytes: number
+  backend?: Backend | 'mixed'
   analyzed: boolean
   analysisVersion?: string
   failures: string[]

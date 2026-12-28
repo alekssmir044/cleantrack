@@ -12,7 +12,7 @@ async function get(path,method='GET'){
   const url=new URL(path,base)
   const {stdout}=await run('curl',['--max-time','90','--retry','2','--silent','--show-error','--compressed',
     '--proto','=https', ...(method==='HEAD'?['--head']:[]), '--write-out','%{http_code}',url.href],
-    {encoding:'buffer',maxBuffer:24_000_000})
+    {encoding:'buffer',maxBuffer:30_000_000})
   return [Number(stdout.subarray(-3).toString()),stdout.subarray(0,-3)]
 }
 const files=(await readdir('dist',{recursive:true,withFileTypes:true})).filter(e=>e.isFile()).map(e=>e.parentPath+'/'+e.name)

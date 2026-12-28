@@ -1,0 +1,78 @@
+{
+  "sourceSeconds": 11,
+  "runs": {
+    "wasm": {
+      "backend": "wasm",
+      "timingsMs": {
+        "decode": 62,
+        "demucsInit": 2231,
+        "demucs": 24813
+      },
+      "vocalBlocks": 2
+    },
+    "webgpu": {
+      "backend": "webgpu",
+      "timingsMs": {
+        "decode": 110,
+        "demucsInit": 3908,
+        "demucs": 4476
+      },
+      "vocalBlocks": 2
+    },
+    "webgpuBusy": {
+      "backend": "webgpu",
+      "timingsMs": {
+        "decode": 150,
+        "demucsInit": 6045,
+        "demucs": 17984
+      },
+      "vocalBlocks": 2
+    },
+    "webgpuRender": {
+      "backend": "webgpu",
+      "timingsMs": {
+        "decode": 55,
+        "demucsInit": 3935,
+        "demucs": 23662
+      },
+      "vocalBlocks": 2
+    }
+  },
+  "threeMinuteControl": {
+    "elapsed": 272325,
+    "backend": "webgpu",
+    "frames": 7938000,
+    "vocalBlocks": 31,
+    "timings": {
+      "copy": 312,
+      "decode": 259,
+      "demucsInit": 3908,
+      "demucs": 266806
+    }
+  },
+  "renderResume": {
+    "elapsed": 116081,
+    "from": [
+      [
+        "webgpu",
+        15
+      ]
+    ],
+    "backend": "webgpu",
+    "frames": 7938000,
+    "vocalBlocks": 31,
+    "before": {
+      "copy": 525,
+      "decode": 1213,
+      "demucsInit": 58378,
+      "demucs": 243133
+    },
+    "after": {
+      "copy": 525,
+      "decode": 1583,
+      "demucsInit": 62029,
+      "demucs": 353654
+    }
+  },
+  "adapterStallMs": 12518
+}

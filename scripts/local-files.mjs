@@ -10,7 +10,8 @@ export const headers = {
 }
 const entries = JSON.parse(readFileSync(new URL('../src/engine/assets.json', import.meta.url)))
 const paths = new Set(entries.map(f => f.path))
-export const runtimeFiles = ['ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm']
+export const runtimeFiles = ['','.asyncify'].flatMap(suffix=>
+  ['mjs','wasm'].map(ext=>`ort-wasm-simd-threaded${suffix}.${ext}`))
 export const ortDir = resolve('node_modules/onnxruntime-web/dist')
 export function staticFile(req, res, filename, contentType) {
   const stat = statSync(filename, {throwIfNoEntry:false})

@@ -20,7 +20,24 @@ try {
     installing=true
     try { await install() } finally { installing=false }
   }
+  const backend=process.env.BACKEND
+  if (fresh && backend) {
+    await act('models')
+    const checkbox=page.getByRole('checkbox',{name:'Аппаратное ускорение WebGPU'})
+    if (backend==='wasm' && await checkbox.isChecked()) {
+      await checkbox.focus()
+      await checkbox.press('Space')
+    }
+    assert.equal(await checkbox.isChecked(),backend==='webgpu')
+    await snapshot('compute')
+    await act('close-modal')
+  }
   await offline()
+  if (fresh && backend) {
+    await act('models')
+    assert.equal(await page.isChecked('#webgpu'),backend==='webgpu')
+    await act('close-modal')
+  }
   const getKeys=()=>page.evaluate(async()=> (await (await caches.open('cleantrack-models-v1')).keys()).map(r=>new URL(r.url).pathname))
   assert.equal((await getKeys()).length,1)
   if (fresh) {
@@ -29,6 +46,7 @@ try {
     await act('start')
     await page.waitForSelector('[data-action=pause]')
     assert.match(await page.innerText('.queue-bottom'),/Пауза/)
+    if (backend) await page.waitForFunction(()=>document.querySelector('.row-status')?.textContent.includes('блок'),undefined,{timeout:100000})
     await snapshot('running')
     await waitForEnd()
   }
@@ -39,9 +57,14 @@ try {
   assert.equal(track.channels,2)
   assert.equal(track.vocalBlocks,2)
   assert.deepEqual(Object.keys(track).filter(k=>['words','rules','transcript','gaps','parts'].includes(k)),[])
-  assert.equal(workers.filter(w=>w.includes('demucs.worker')).length,Number(fresh))
+  const count=workers.filter(w=>w.includes('demucs.worker')).length
+  assert.ok(count===Number(fresh) || (fresh && !backend && track.backend!=='webgpu' && count===2))
   assert.ok(workers.every(w=>!w.includes('asr')))
-  log('analysis ms',track.timings)
+  log('analysis ms',track.backend,track.timings)
+  if (backend) {
+    assert.equal(track.backend,backend)
+    assert.ok((await page.innerText('.track-meta')).includes(backend==='webgpu'?'WebGPU':'CPU'))
+  }
   await snapshot('queue')
   await act('open')
   await page.waitForSelector('.editor')
@@ -107,7 +130,7 @@ try {
   await page.click('[href="#history"]')
   await page.waitForSelector('.history-row')
   await snapshot('history')
-  assert.equal(workers.filter(w=>w.includes('demucs.worker')).length,Number(fresh))
+  assert.equal(workers.filter(w=>w.includes('demucs.worker')).length,count)
   log('Roundtrip passed',workers)
   failed=false
 } finally {await finish(failed)}

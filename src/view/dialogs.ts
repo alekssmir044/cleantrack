@@ -1,3 +1,4 @@
+import { acceleration, setAcceleration } from '../engine/acceleration.ts'
 import { models, totalBytes } from '../engine/models.ts'
 import { bytes } from '../report.ts'
 import type { Workspace } from '../workspace.ts'
@@ -52,14 +53,24 @@ export class Dialogs {
       <div class="modal-actions">${button('close-modal','Понятно','secondary')}</div>`)
   }
   models(ws:Workspace) {
+    const {available,active}=acceleration()
     this.show('models','Demucs и офлайн-режим',`<p>HT-Demucs FT выделяет голос на этом компьютере. Модель занимает ${bytes(totalBytes)}.</p>
       ${setup(ws,true)}
-      <p class="fine">${runtimeInfo()}</p>
+      <div class="acceleration">
+        <label><input id="webgpu" type="checkbox" aria-describedby="compute-info"
+          ${active?'checked':''} ${!available || ws.busy?'disabled':''}>Аппаратное ускорение WebGPU</label>
+        <p id="compute-info" class="fine" role="status">${runtimeInfo()}</p>
+      </div>
       <p class="fine" data-offline-info role="status">${offlineText()}</p>
       ${ws.modelsReady?ws.busy==='install'?'':button('verify-models','Проверить файл Demucs','secondary','check',!!ws.busy):`<p>При загрузке модели с Hugging Face приложение сверит SHA-256. Можно выбрать файл с диска, указав папку с моделью.</p>
         <details><summary>Как выбрать модель с диска</summary><p>Выберите папку с файлом</p>
         <ul class="model-paths"><li>${html(models[0].path)}</li></ul></details>
         ${button('import-models','Выбрать папку с Demucs','secondary','folder',!!ws.busy)}`}`)
+    const checkbox=find<HTMLInputElement>('#webgpu',this.root)
+    checkbox.onchange=()=>{
+      setAcceleration(checkbox.checked)
+      find('#compute-info',this.root).textContent=runtimeInfo()
+    }
   }
   storage(ws:Workspace) {
     this.show('storage','Локальное хранилище',`<p>${usage(ws)}. Объём доступного места оценивает браузер.</p>

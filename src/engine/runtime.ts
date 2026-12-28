@@ -13,8 +13,8 @@ export function threads() {
   return Math.max(1, Math.min(4, Math.floor((navigator.hardwareConcurrency || 4) / 2)))
 }
 
-export function wasmOptions() {
-  const base = location.origin + '/runtime/ort-wasm-simd-threaded'
+export function wasmOptions(gpu=false) {
+  const base = location.origin + '/runtime/ort-wasm-simd-threaded' + (gpu?'.asyncify':'')
   return {
     numThreads: threads(), proxy: false, simd: true,
     wasmPaths: { mjs: base + '.mjs', wasm: base + '.wasm' }

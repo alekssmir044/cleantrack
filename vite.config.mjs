@@ -6,6 +6,7 @@ import { headers, staticFile, seedFile, runtimeFiles, ortDir } from './scripts/l
 // Keep the worker, JS factory and WASM binary on the same local build.
 export default defineConfig({
   resolve: { alias: [
+    {find:/^onnxruntime-web\/webgpu$/, replacement:join(ortDir,'ort.webgpu.min.mjs')},
     {find:/^onnxruntime-web\/wasm$/, replacement:join(ortDir,'ort.wasm.min.mjs')}
   ] },
   optimizeDeps:{exclude:['onnxruntime-web']},

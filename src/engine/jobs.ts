@@ -1,15 +1,20 @@
 import { abortError } from '../domain.ts'
 
-interface Failure { kind:'error'; message:string }
+// Only a crashed worker, a stalled accelerator or an explicit inference
+// failure should cause a retry. A disk error or cancellation must propagate.
+export class WorkerFailure extends Error {}
+interface Failure { kind:'error'; message:string; inference?:boolean }
 export function runWorker<R extends {kind:'done'}, E extends {kind:string}>(
   worker: Worker, input:unknown, signal:AbortSignal,
-  onProgress:(message:E)=>void | Promise<void>, transfer: Transferable[]=[]
+  onProgress:(message:E)=>void | Promise<void>, transfer: Transferable[]=[], stallMs=0
 ) {
   return new Promise<R>((resolve,reject)=>{
     let ended = false
     let events = Promise.resolve()
+    let timer: ReturnType<typeof setTimeout> | undefined
     const close = ()=>{
       ended = true
+      clearTimeout(timer)
       worker.terminate()
       signal.removeEventListener('abort',cancel)
     }
@@ -19,24 +24,34 @@ export function runWorker<R extends {kind:'done'}, E extends {kind:string}>(
       reject(error)
     }
     const cancel=()=>fail(abortError())
+    const watch=()=>{
+      if (stallMs && !ended) timer=setTimeout(()=>fail(new WorkerFailure('Нет ответа от ускорителя')),stallMs)
+    }
     if (signal.aborted) { cancel(); return }
     signal.addEventListener('abort',cancel,{once:true})
     worker.onerror = event => {
       event.preventDefault()
-      fail(new Error(event.message || 'Не удалось запустить фоновый поток. Обновите страницу.'))
+      fail(new WorkerFailure(event.message || 'Не удалось запустить фоновый поток. Обновите страницу.'))
     }
     worker.onmessageerror = ()=>fail(new Error('Фоновый поток вернул некорректные данные.'))
     worker.onmessage = ({data}:{data: R | E | Failure}) => {
       events = events.then(async()=>{
         if (ended) return
-        if (data.kind==='error') fail(new Error((data as Failure).message))
+        clearTimeout(timer)
+        if (data.kind==='error') {
+          const error=data as Failure
+          fail(error.inference ? new WorkerFailure(error.message) : new Error(error.message))
+        }
         else if (data.kind==='done') {
           close()
           resolve(data as R)
-        } else await onProgress(data as E)
+        } else {
+          await onProgress(data as E)
+          watch()
+        }
       }).catch(fail)
     }
-    try { worker.postMessage(input,transfer) } catch (error) { fail(error) }
+    try { watch(); worker.postMessage(input,transfer) } catch (error) { fail(error) }
   })
 }
 export type InstallProgress = {kind:'progress';done:number;label:string;file:string}

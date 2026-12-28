@@ -38,6 +38,23 @@ python3 tests/check-stems.py "$SOURCE"
 
 Профиль создаётся в `test-output/`. Для повторного запуска задайте `PROFILE=.work/имя-тестового-профиля` при первом и последующих прогонах. Используйте только пустой тестовый профиль. При повторном прогоне сценарий заменяет его ручные правки. После обновления сборки добавьте `REFRESH=1`. Для проверки потребления памяти на macOS можно запустить `python3 tests/measure-macos.py node tests/browser/stems.mjs`.
 
+## Ускорение WebGPU
+
+`node tests/check-fold.cjs` сверяет исходную и изменённую модели с помощью схемы ONNX из установленного пакета. Для сравнения звука используйте один контрольный M4A и два свежих профиля на одном компьютере. Сценарий CPU выключает WebGPU с клавиатуры, проверяет сохранение настройки после перезагрузки и требует расчёта на процессоре. Второй сценарий требует фактического завершения на WebGPU.
+
+```sh
+node tests/check-fold.cjs
+results=$(mktemp -d test-output/compare.XXXXXX)
+BACKEND=wasm PROFILE="$results/cpu" node tests/browser/stems.mjs
+cp test-output/stems-*.wav "$results/"
+BACKEND=webgpu PROFILE="$results/gpu" node tests/browser/stems.mjs
+python3 tests/check-stems.py "$SOURCE"
+python3 tests/check-acceleration.py "$results" test-output
+node tests/browser/acceleration.mjs
+```
+
+Сценарий `acceleration.mjs` требует локального запуска с моделью в `.models/` и доступного аппаратного адаптера. Он считает вызовы `GPUQueue.submit` после инициализации, вызывает `GPUDevice.destroy()` после первого сохранённого блока и проверяет, что CPU продолжил со второго. Содержимое первого блока сверяется по SHA-256. В тесте сравнения WAV проверяются длина, число каналов, пиковые ошибки, изменение уровня, корреляция и отсутствие временного сдвига.
+
 ## Очередь и экспорт
 
 В исходном наборе контрольных материалов нужны `qa/mono-short.mp3`, `qa/stereo-44100.flac` и `qa/stereo-48000.mp3`. Эти аудиофайлы исключены из распространяемого архива. Для прогона используйте свежий профиль и тот же `SOURCE`, что в предыдущем разделе.

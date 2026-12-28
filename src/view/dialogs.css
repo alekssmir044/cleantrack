@@ -10,6 +10,12 @@ body:has(dialog[open]) { overflow: hidden }
 .modal-body .setup-icon { display: none }
 .modal-body .install-file { font-size: 10px }
 .modal-body .ready-hint { margin-bottom: 0 }
+.acceleration { padding-block: 10px 14px; border-block: 1px solid var(--line) }
+.acceleration label { display: flex; align-items: center; gap: 10px; min-height: 34px; font-weight: 600 }
+.acceleration input { width: 17px; height: 17px }
+.acceleration label:has(:enabled),.acceleration input:enabled { cursor: pointer }
+.acceleration label:has(:enabled):hover { color: var(--pine) }
+.acceleration p { padding-left: 27px }
 .modal-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 22px }
 .modal-body summary { color: var(--pine); font-weight: 500; padding-block: 4px }
 .modal-body summary:hover { text-decoration: underline }

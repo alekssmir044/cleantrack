@@ -1,5 +1,6 @@
 import { canExport, phaseNames, type Track } from '../domain.ts'
 import { totalBytes } from '../engine/models.ts'
+import { acceleration } from '../engine/acceleration.ts'
 import { SR, threads } from '../engine/runtime.ts'
 import { bytes, plural, time, tracksLabel } from '../report.ts'
 import { readyToRun, recoverable, type Workspace } from '../workspace.ts'
@@ -100,8 +101,9 @@ function row(ws:Workspace,t:Track,index:number,history:boolean) {
   const failed=t.phase==='error' || t.phase==='missing'
   const hint=t.error || ''
   const stamp=history?Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(t.created):''
+  const backend=t.backend==='webgpu'?'WebGPU':t.backend==='mixed'?'WebGPU + CPU':t.backend==='wasm'?'CPU':''
   const parts=[t.frames?time(t.frames):'',bytes(t.size),t.frames?(t.channels===2?'Стерео':'Моно'):'',stamp,
-    t.marks.length?plural(t.marks.length,'правка','правки','правок'):'',t.timings.reuse!=null?'Из кеша':'']
+    t.marks.length?plural(t.marks.length,'правка','правки','правок'):'',t.timings.reuse!=null?'Из кеша':t.analyzed?backend:'']
   return `<li class="track-row ${active?'active':''} ${history?'history-row':''}" data-track="${t.id}">
     <span class="ordinal">${String(index+1).padStart(2,'0')}</span>
     <div class="track-copy">
@@ -210,4 +212,11 @@ export function refreshProgress(ws:Workspace) {
   const usageLabel=document.querySelector('#usage')
   if (usageLabel) usageLabel.textContent=usage(ws)
 }
-export const runtimeInfo = ()=>`WASM · ${plural(threads(),'поток','потока','потоков')} · ${crossOriginIsolated?'изоляция включена':'без изоляции'}`
+export function runtimeInfo() {
+  const {available,unavailable,active}=acceleration()
+  if (active) return 'Если видеокарта недоступна, разделение продолжится на процессоре.'
+  const cpu=`Процессор (CPU) · ${plural(threads(),'поток','потока','потоков')}`
+  if (!available) return `Браузер не поддерживает WebGPU. ${cpu}.`
+  if (unavailable) return `WebGPU недоступен. Включите ускорение, чтобы повторить попытку. ${cpu}.`
+  return cpu
+}
